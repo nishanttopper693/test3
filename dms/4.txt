@@ -1,0 +1,454 @@
+Please enter a MongoDB connection string (Default: mongodb://localhost/): mongodb://localhost:27017
+mongodb://localhost:27017
+Current Mongosh Log ID: 6a03617f3e14b19ea8abc113
+Connecting to:          mongodb://localhost:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          7.0.31
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-12T09:54:35.618+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use inst
+switched to db inst
+inst> db.students.insertMany([
+|
+| {
+|     roll_no: 101,
+|
+|     name: "Aman Patil",
+|
+|     address: {
+|         city: "Pune",
+|         state: "Maharashtra"
+|     },
+|
+|     exam_date: new Date("2026-02-18"),
+|
+|     marks: {
+|         physics: 88,
+|         chemistry: 91,
+|         maths: 95
+|     },
+|
+|     date_of_admission: new Date("2020-07-10"),
+|
+|     scholarship: "National Merit"
+| },
+|
+| {
+|     roll_no: 102,
+|
+|     name: "Sneha Sharma",
+|
+|     address: {
+|         city: "Mumbai",
+|         state: "Maharashtra"
+|     },
+|
+|     exam_date: new Date("2026-02-18"),
+|
+|     marks: {
+|         physics: 79,
+|         chemistry: 83,
+|         maths: 65
+|     },
+|
+|     date_of_admission: new Date("2021-06-15"),
+|
+|     scholarship: "State Scholarship"
+| },
+|
+| {
+|     roll_no: 103,
+|
+|     name: "Akash Verma",
+|
+|     address: {
+|         city: "Delhi",
+|         state: "Delhi"
+|     },
+|
+|     exam_date: new Date("2026-01-10"),
+|
+|     marks: {
+|         physics: 92,
+|         chemistry: 94,
+|         maths: 96
+|     },
+|
+|     date_of_admission: new Date("2023-08-05"),
+|
+|     scholarship: "National Merit"
+| },
+|
+| {
+|     roll_no: 104,
+|
+|     name: "Priya Kulkarni",
+|
+|     address: {
+|         city: "Nagpur",
+|         state: "Maharashtra"
+|     },
+|
+|     exam_date: new Date("2026-03-20"),
+|
+|     marks: {
+|         physics: 85,
+|         chemistry: 80,
+|         maths: 76
+|     },
+|
+|     date_of_admission: new Date("2025-09-01"),
+|
+|     scholarship: "None"
+| }
+|
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a0361a13e14b19ea8abc114'),
+    '1': ObjectId('6a0361a13e14b19ea8abc115'),
+    '2': ObjectId('6a0361a13e14b19ea8abc116'),
+    '3': ObjectId('6a0361a13e14b19ea8abc117')
+  }
+}
+inst> db.students.find().pretty()
+db.students.find().pretty()
+[
+  {
+    _id: ObjectId('6a0361a13e14b19ea8abc114'),
+    roll_no: 101,
+    name: 'Aman Patil',
+    address: { city: 'Pune', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 88, chemistry: 91, maths: 95 },
+    date_of_admission: ISODate('2020-07-10T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  },
+  {
+    _id: ObjectId('6a0361a13e14b19ea8abc115'),
+    roll_no: 102,
+    name: 'Sneha Sharma',
+    address: { city: 'Mumbai', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 79, chemistry: 83, maths: 65 },
+    date_of_admission: ISODate('2021-06-15T00:00:00.000Z'),
+    scholarship: 'State Scholarship'
+  },
+  {
+    _id: ObjectId('6a0361a13e14b19ea8abc116'),
+    roll_no: 103,
+    name: 'Akash Verma',
+    address: { city: 'Delhi', state: 'Delhi' },
+    exam_date: ISODate('2026-01-10T00:00:00.000Z'),
+    marks: { physics: 92, chemistry: 94, maths: 96 },
+    date_of_admission: ISODate('2023-08-05T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  },
+  {
+    _id: ObjectId('6a0361a13e14b19ea8abc117'),
+    roll_no: 104,
+    name: 'Priya Kulkarni',
+    address: { city: 'Nagpur', state: 'Maharashtra' },
+    exam_date: ISODate('2026-03-20T00:00:00.000Z'),
+    marks: { physics: 85, chemistry: 80, maths: 76 },
+    date_of_admission: ISODate('2025-09-01T00:00:00.000Z'),
+    scholarship: 'None'
+  }
+]
+inst> db.students.find({
+|
+|     name: "Aman Patil"
+|
+| })
+[ame_1
+  {
+    _id: ObjectId('6a0361a13e14b19ea8abc114'),
+    roll_no: 101,
+    name: 'Aman Patil',
+    address: { city: 'Pune', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 88, chemistry: 91, maths: 95 },
+    date_of_admission: ISODate('2020-07-10T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  }
+]
+inst>
+|
+inst>     hobbies: 1
+1     roll_no: 101Student"
+inst>
+Uncaught:
+inst> })
+Uncaught:t: {_1_scholarship_1}
+SyntaxError: Unexpected token (1:0)
+  4 |         "Reading",
+> 1 | })db.students.createIndex({
+    | ^ ^     "Music"
+  2 |     ]
+|     }
+inst> db.students.createIndex({
+| o exit, press Ctrl+C again or Ctrl+D or type .exit)
+|     name: "text"ding"
+|     email: 1 102
+| })knowledged: true,
+name_textdId: null,
+inst> db.students.createIndex({
+|
+|     name: "text"
+|
+| })
+name_text
+inst> db.students.find({
+|
+|     $text: {
+|         $search: "Aman"
+|     }
+|
+| })
+[
+  {
+    _id: ObjectId('6a0361a13e14b19ea8abc114'),
+    roll_no: 101,
+    name: 'Aman Patil',
+    address: { city: 'Pune', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 88, chemistry: 91, maths: 95 },
+    date_of_admission: ISODate('2020-07-10T00:00:00.000Z'),
+    scholarship: 'National Merit',
+    hobbies: [ 'Reading', 'Coding', 'Music' ]
+  }
+]
+inst> db.students.updateMany(
+|
+| {},
+|
+| {
+|     $set: {
+|         createdAt: new Date()
+|     }
+| }
+|
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
+inst> db.students.createIndex(
+|
+| {
+|     createdAt: 1
+| },
+|
+| {
+|     expireAfterSeconds: 3600
+| }
+|
+| )
+createdAt_1
+inst> db.students.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { name: 1 }, name: 'name_1' },
+  { v: 2, key: { roll_no: 1 }, name: 'roll_no_1', unique: true },
+  {
+    v: 2,
+    key: { 'address.state': 1, scholarship: 1 },
+    name: 'address.state_1_scholarship_1'
+  },
+  { v: 2, key: { hobbies: 1 }, name: 'hobbies_1' },
+  { v: 2, key: { email: 1 }, name: 'email_1', sparse: true },
+  {
+    v: 2,
+    key: { _fts: 'text', _ftsx: 1 },
+    name: 'name_text',
+    weights: { name: 1 },
+    default_language: 'english',
+    language_override: 'language',
+    textIndexVersion: 3
+  },
+  {
+    v: 2,
+    key: { createdAt: 1 },
+    name: 'createdAt_1',
+    expireAfterSeconds: 3600
+  }
+]
+inst> db.students.find({
+|
+|     name: "Aman Patil"
+| msg: 'non-_id indexes dropped for collection',
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'inst.students',
+    indexFilterSet: false,
+    parsedQuery: { name: { '$eq': 'Aman Patil' } },
+    queryHash: '9B1A9753',
+    planCacheKey: '9B1A9753',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    winningPlan: {
+      stage: 'COLLSCAN',
+      filter: { name: { '$eq': 'Aman Patil' } },
+      direction: 'forward'
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 1,
+    executionTimeMillis: 2,
+    totalKeysExamined: 0,
+    totalDocsExamined: 4,
+    executionStages: {
+      stage: 'COLLSCAN',
+      filter: { name: { '$eq': 'Aman Patil' } },
+      nReturned: 1,
+      executionTimeMillisEstimate: 0,
+      works: 5,
+      advanced: 1,
+      needTime: 3,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      direction: 'forward',
+      docsExamined: 4
+    }
+  },
+  command: { find: 'students', filter: { name: 'Aman Patil' }, '$db': 'inst' },
+  serverInfo: {
+    host: 'DESKTOP-IP7LKCQ',
+    port: 27017,
+    version: '7.0.31',
+    gitVersion: '6a3bdfa2794c261d3ce011c74f818e970e563609'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'forceClassicEngine'
+  },
+  ok: 1
+}
+inst> db.students.find({
+|
+|     name: "Aman Patil"
+| })
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'inst.students',
+    indexFilterSet: false,
+    parsedQuery: { name: { '$eq': 'Aman Patil' } },
+    queryHash: '9B1A9753',
+    planCacheKey: '2BF7EE81',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    winningPlan: {
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: { name: 1 },
+        indexName: 'name_1',
+        isMultiKey: false,
+        multiKeyPaths: { name: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { name: [ '["Aman Patil", "Aman Patil"]' ] }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 1,
+    executionTimeMillis: 29,
+    totalKeysExamined: 1,
+    totalDocsExamined: 1,
+    executionStages: {
+      stage: 'FETCH',
+      nReturned: 1,
+      executionTimeMillisEstimate: 29,
+      works: 2,
+      advanced: 1,
+      needTime: 0,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      docsExamined: 1,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 1,
+        executionTimeMillisEstimate: 29,
+        works: 2,
+        advanced: 1,
+        needTime: 0,
+        needYield: 0,
+        saveState: 1,
+        restoreState: 1,
+        isEOF: 1,
+        keyPattern: { name: 1 },
+        indexName: 'name_1',
+        isMultiKey: false,
+        multiKeyPaths: { name: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { name: [ '["Aman Patil", "Aman Patil"]' ] },
+        keysExamined: 1,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  command: { find: 'students', filter: { name: 'Aman Patil' }, '$db': 'inst' },
+  serverInfo: {
+    host: 'DESKTOP-IP7LKCQ',
+    port: 27017,
+    version: '7.0.31',
+    gitVersion: '6a3bdfa2794c261d3ce011c74f818e970e563609'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'forceClassicEngine'
+  },
+  ok: 1
+}
+inst>

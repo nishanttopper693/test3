@@ -1,0 +1,386 @@
+Please enter a MongoDB connection string (Default: mongodb://localhost/): mongodb://localhost:27017
+mongodb://localhost:27017
+Current Mongosh Log ID: 6a034f9bed915d9557abc113
+Connecting to:          mongodb://localhost:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          7.0.31
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-12T09:54:35.618+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use movies;
+switched to db movies
+movies> db.movies.insertMany([
+|
+| {
+|     movie_name: "Galaxy War",
+|
+|     rating_star: 4.9,
+|
+|     movie_cast: [
+|         "Amit Kapoor",
+|         "Riya Sharma"
+|     ],
+|
+|     release_date: new Date("2020-06-15"),
+|
+|     budget: 150000000,
+|
+|     collection_amount: 450000000,
+|
+|     awards: [
+|         "National",
+|         "International"
+|     ]
+| },
+|
+| {
+|     movie_name: "Love Forever",
+|
+|     rating_star: 4.3,
+|
+|     movie_cast: [
+|         "Arjun Mehta",
+|         "Sneha Patil"
+|     ],
+|
+|     release_date: new Date("2020-02-10"),
+|
+|     budget: 80000000,
+|
+|     collection_amount: 60000000,
+|
+|     awards: [
+|         "National"
+|     ]
+| },
+|
+| {
+|     movie_name: "Dark Night",
+|
+|     rating_star: 1.8,
+|
+|     movie_cast: [
+|         "Rahul Verma",
+|         "Pooja Singh"
+|     ],
+|
+|     release_date: new Date("2021-11-05"),
+|
+|     budget: 120000000,
+|
+|     collection_amount: 50000000,
+|
+|     awards: []
+| },
+|
+| {
+|     movie_name: "Future World",
+|
+|     rating_star: 4.7,
+|
+|     movie_cast: [
+|         "Karan Shah",
+|         "Anjali Desai"
+|     ],
+|
+|     release_date: new Date("2022-08-18"),
+|
+|     budget: 200000000,
+|
+|     collection_amount: 350000000,
+|
+|     awards: [
+|         "International"
+|     ]
+| },
+|
+| {
+|     movie_name: "Amazing Hero",
+|
+|     rating_star: 5.0,
+|
+|     movie_cast: [
+|         "Akash Kumar",
+|         "Neha Joshi"
+|     ],
+|
+|     release_date: new Date("2020-12-25"),
+|
+|     budget: 100000000,
+|
+|     collection_amount: 500000000,
+|
+|     awards: [
+|         "National"
+|     ]
+| }
+|
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a03532eed915d9557abc114'),
+    '1': ObjectId('6a03532eed915d9557abc115'),
+    '2': ObjectId('6a03532eed915d9557abc116'),
+    '3': ObjectId('6a03532eed915d9557abc117'),
+    '4': ObjectId('6a03532eed915d9557abc118')
+  }
+}
+movies> db.movies.find().pretty()
+;
+
+movies> db.movies.find().pretty()
+[
+  {
+    _id: ObjectId('6a03532eed915d9557abc114'),
+    movie_name: 'Galaxy War',
+    rating_star: 4.9,
+    movie_cast: [ 'Amit Kapoor', 'Riya Sharma' ],
+    release_date: ISODate('2020-06-15T00:00:00.000Z'),
+    budget: 150000000,
+    collection_amount: 450000000,
+    awards: [ 'National', 'International' ]
+  },
+  {
+    _id: ObjectId('6a03532eed915d9557abc115'),
+    movie_name: 'Love Forever',
+    rating_star: 4.3,
+    movie_cast: [ 'Arjun Mehta', 'Sneha Patil' ],
+    release_date: ISODate('2020-02-10T00:00:00.000Z'),
+    budget: 80000000,
+    collection_amount: 60000000,
+    awards: [ 'National' ]
+  },
+  {
+    _id: ObjectId('6a03532eed915d9557abc116'),
+    movie_name: 'Dark Night',
+    rating_star: 1.8,
+    movie_cast: [ 'Rahul Verma', 'Pooja Singh' ],
+    release_date: ISODate('2021-11-05T00:00:00.000Z'),
+    budget: 120000000,
+    collection_amount: 50000000,
+    awards: []
+  },
+  {
+    _id: ObjectId('6a03532eed915d9557abc117'),
+    movie_name: 'Future World',
+    rating_star: 4.7,
+    movie_cast: [ 'Karan Shah', 'Anjali Desai' ],
+    release_date: ISODate('2022-08-18T00:00:00.000Z'),
+    budget: 200000000,
+    collection_amount: 350000000,
+    awards: [ 'International' ]
+  },
+  {
+    _id: ObjectId('6a03532eed915d9557abc118'),
+    movie_name: 'Amazing Hero',
+    rating_star: 5,
+    movie_cast: [ 'Akash Kumar', 'Neha Joshi' ],
+    release_date: ISODate('2020-12-25T00:00:00.000Z'),
+    budget: 100000000,
+    collection_amount: 500000000,
+    awards: [ 'National' ]
+  }
+]
+movies> db.movies.countDocuments({
+| release_date:{
+| $gte:new Date("2020-01-01"), $lte:new Date("2020-12-31")
+| }
+| })
+3
+movies> db.movies.find({
+| awards:{
+| $all:[
+| "International","National"]
+| }
+| })
+[
+  {
+    _id: ObjectId('6a03532eed915d9557abc114'),
+    movie_name: 'Galaxy War',
+    rating_star: 4.9,
+    movie_cast: [ 'Amit Kapoor', 'Riya Sharma' ],
+    release_date: ISODate('2020-06-15T00:00:00.000Z'),
+    budget: 150000000,
+    collection_amount: 450000000,
+    awards: [ 'National', 'International' ]
+  }
+]
+movies> db.movies.find({
+| $and:{
+| awards:{"National"},
+Uncaught:
+SyntaxError: Unexpected token (3:18)
+
+  1 | db.movies.find({
+  2 | $and:{
+> 3 | awards:{"National"},
+    |                   ^
+  4 |
+
+movies> db.movies.find({ $and:{ awards:{"National"} awards:{"International"}}})
+Uncaught:
+SyntaxError: Unexpected token (1:42)
+
+> 1 | db.movies.find({ $and:{ awards:{"National"} awards:{"International"}}})
+    |                                           ^
+  2 |
+
+movies> db.movies.find({ $and:[ awards:{"National"}, awards:{"International"]}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:30)
+
+> 1 | db.movies.find({ $and:[ awards:{"National"}, awards:{"International"]}})
+    |                               ^
+  2 |
+
+movies> db.movies.find({ $and:[ awards:{"National"}, awards:{"International"}]})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:30)
+
+> 1 | db.movies.find({ $and:[ awards:{"National"}, awards:{"International"}]})
+    |                               ^
+  2 |
+
+movies> db.movies.find({ $and:[ {awards:"National"}, {awards:"International"}]})
+[
+  {
+    _id: ObjectId('6a03532eed915d9557abc114'),
+    movie_name: 'Galaxy War',
+    rating_star: 4.9,
+    movie_cast: [ 'Amit Kapoor', 'Riya Sharma' ],
+    release_date: ISODate('2020-06-15T00:00:00.000Z'),
+    budget: 150000000,
+    collection_amount: 450000000,
+    awards: [ 'National', 'International' ]
+  }
+]
+movies> db.movies.find({
+| rating_star:{$gt:4.2}
+| })
+[
+  {
+    _id: ObjectId('6a03532eed915d9557abc114'),
+    movie_name: 'Galaxy War',
+    rating_star: 4.9,
+    movie_cast: [ 'Amit Kapoor', 'Riya Sharma' ],
+    release_date: ISODate('2020-06-15T00:00:00.000Z'),
+    budget: 150000000,
+    collection_amount: 450000000,
+    awards: [ 'National', 'International' ]
+  },
+  {
+    _id: ObjectId('6a03532eed915d9557abc115'),
+    movie_name: 'Love Forever',
+    rating_star: 4.3,
+    movie_cast: [ 'Arjun Mehta', 'Sneha Patil' ],
+    release_date: ISODate('2020-02-10T00:00:00.000Z'),
+    budget: 80000000,
+    collection_amount: 60000000,
+    awards: [ 'National' ]
+  },
+  {
+    _id: ObjectId('6a03532eed915d9557abc117'),
+    movie_name: 'Future World',
+    rating_star: 4.7,
+    movie_cast: [ 'Karan Shah', 'Anjali Desai' ],
+    release_date: ISODate('2022-08-18T00:00:00.000Z'),
+    budget: 200000000,
+    collection_amount: 350000000,
+    awards: [ 'International' ]
+  },
+  {
+    _id: ObjectId('6a03532eed915d9557abc118'),
+    movie_name: 'Amazing Hero',
+    rating_star: 5,
+    movie_cast: [ 'Akash Kumar', 'Neha Joshi' ],
+    release_date: ISODate('2020-12-25T00:00:00.000Z'),
+    budget: 100000000,
+    collection_amount: 500000000,
+    awards: [ 'National' ]
+  }
+]
+movies> db.movies.find({
+| $expr:{
+| $lt:["$collection_amount","$budget"]
+| }
+| })
+[
+  {
+    _id: ObjectId('6a03532eed915d9557abc115'),
+    movie_name: 'Love Forever',
+    rating_star: 4.3,
+    movie_cast: [ 'Arjun Mehta', 'Sneha Patil' ],
+    release_date: ISODate('2020-02-10T00:00:00.000Z'),
+    budget: 80000000,
+    collection_amount: 60000000,
+    awards: [ 'National' ]
+  },
+  {
+    _id: ObjectId('6a03532eed915d9557abc116'),
+    movie_name: 'Dark Night',
+    rating_star: 1.8,
+    movie_cast: [ 'Rahul Verma', 'Pooja Singh' ],
+    release_date: ISODate('2021-11-05T00:00:00.000Z'),
+    budget: 120000000,
+    collection_amount: 50000000,
+    awards: []
+  }
+]
+movies> db.movies.updateMany({
+| rating_star:{$lt:2.0}})
+MongoInvalidArgumentError: Update document requires atomic operators
+movies> db.movies.updateMany({ rating_star: { $lt: 2.0 } })
+MongoInvalidArgumentError: Update document requires atomic operators
+movies> db.movies.deleteMany({
+|
+|     rating_star: {
+|         $lt: 2.0
+|     }
+|
+| })
+{ acknowledged: true, deletedCount: 1 }
+movies> db.movies.updateMany({
+| rating_star:{$gt:4.8}},
+| {
+| $addToSet:{ awards:"International"}
+| }
+| )
+|
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+movies> db.movies.aggregate([
+| { $unwind:"$awards"},
+| { $group:{ _id:"$awards", total_movies:{ $sum:1}}}
+| ])_id: ObjectId('6a03532eed915d9557abc118'),
+[   movie_name: 'Amazing Hero',
+  { _id: 'International', total_movies: 3 },
+  { _id: 'National', total_movies: 3 } Joshi' ],
+]   release_date: ISODate('2020-12-25T00:00:00.000Z'),
+movies>
+|   collection_amount: 500000000,
+| {},wards: [ 'National', 'International' ]
+| }
+| {
+|     _id: 0,
+|     movie_name: 1,
+|     rating_star: 1
+| }
+|
+| )
+[
+  { movie_name: 'Galaxy War', rating_star: 4.9 },
+  { movie_name: 'Love Forever', rating_star: 4.3 },
+  { movie_name: 'Future World', rating_star: 4.7 },
+  { movie_name: 'Amazing Hero', rating_star: 5 }
+]

@@ -1,0 +1,470 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database two;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use two;
+Database changed
+mysql> create table student(
+    ->     rollno int primary key,
+    ->     name varchar(50),
+    ->     dateofadmission date,
+    ->     branch varchar(20),
+    ->     percent decimal(5,2),
+    ->     status varchar(20)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table alumni(
+    ->     rollno int,
+    ->     name varchar(50),
+    ->     dateofadmission date,
+    ->     branch varchar(20),
+    ->     percent decimal(5,2),
+    ->     status varchar(20),
+    ->     action_type varchar(20)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into student values
+    -> (1,'rahul','2022-06-01','computer',85.5,'active'),
+    -> (2,'priya','2021-06-15','it',78.0,'active'),
+    -> (3,'amit','2020-07-10','civil',69.5,'active'),
+    -> (4,'neha','2022-08-20','computer',91.0,'active'),
+    -> (5,'rohit','2021-09-01','mechanical',72.5,'active');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> delimiter #
+mysql>
+mysql> create trigger trg_student_update
+    -> before update
+    -> on student
+    -> for each row
+    -> begin
+    ->
+    ->     insert into alumni
+    ->     values(
+    ->         old.rollno,
+    ->         old.name,
+    ->         old.dateofadmission,
+    ->         old.branch,
+    ->         old.percent,
+    ->         old.status,
+    ->         'UPDATED'
+    ->     );
+    ->
+    -> end #
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> delimiter #
+mysql>
+mysql> create trigger trg_student_delete
+    -> before delete
+    -> on student
+    -> for each row
+    -> begin
+    ->
+    ->     insert into alumni
+    ->     values(
+    ->         old.rollno,
+    ->         old.name,
+    ->         old.dateofadmission,
+    ->         old.branch,
+    ->         old.percent,
+    ->         old.status,
+    ->         'DELETED'
+    ->     );
+    ->
+    -> end #
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> update student
+    -> set percent = 95
+    -> where rollno = 1;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from student
+    -> where rollno = 3;
+Query OK, 1 row affected (0.17 sec)
+
+mysql> select * from alumni;
++--------+-------+-----------------+----------+---------+--------+-------------+
+| rollno | name  | dateofadmission | branch   | percent | status | action_type |
++--------+-------+-----------------+----------+---------+--------+-------------+
+|      1 | rahul | 2022-06-01      | computer |   85.50 | active | UPDATED     |
+|      3 | amit  | 2020-07-10      | civil    |   69.50 | active | DELETED     |
++--------+-------+-----------------+----------+---------+--------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> create table departments(
+    ->     dept_id int primary key,
+    ->     dept_name varchar(50)
+    -> );
+Query OK, 0 rows affected (0.32 sec)
+
+mysql> create table professors(
+    ->     prof_id int primary key,
+    ->     prof_fname varchar(50),
+    ->     prof_lname varchar(50),
+    ->     dept_id int,
+    ->     designation varchar(50),
+    ->     salary int,
+    ->     doj date,
+    ->     email varchar(50),
+    ->     phone varchar(15),
+    ->     city varchar(30),
+    ->     foreign key(dept_id) references departments(dept_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> create table works(
+    ->     prof_id int,
+    ->     dept_id int,
+    ->     duration int,
+    ->     foreign key(prof_id) references professors(prof_id),
+    ->     foreign key(dept_id) references departments(dept_id)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> create table shift(
+    ->     prof_id int,
+    ->     shift varchar(20),
+    ->     working_hours int,
+    ->     foreign key(prof_id) references professors(prof_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into departments values
+    -> (1,'computer'),
+    -> (2,'it'),
+    -> (3,'civil'),
+    -> (4,'mechanical');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> insert into professors values
+    -> (101,'amit','sharma',1,'HOD',50000,'2015-01-01','amit@gmail.com','9876543210','pune'),
+    -> (102,'deepa','patil',2,'Professor',40000,'2016-02-10','deepa@gmail.com','9876543211','mumbai'),
+    -> (103,'rahul','jain',1,'Assistant Professor',30000,'2017-03-15','rahul@gmail.com','9876543212','nagpur'),
+    -> (104,'anita','kulkarni',3,'Professor',45000,'2015-01-01','anita@gmail.com','9876543213','pune'),
+    -> (105,'dinesh','rao',4,'Lecturer',20000,'2018-05-20','dinesh@gmail.com','9876543214','mumbai'),
+    -> (106,'priya','shah',2,'Professor',35000,'2019-06-11','priya@gmail.com','9876543215','thane'),
+    -> (107,'akash','verma',1,'Lecturer',15000,'2020-07-07','akash@gmail.com','9876543216','pune'),
+    -> (108,'rohit','patel',3,'Professor',28000,'2014-08-08','rohit@gmail.com','9876543217','nashik'),
+    -> (109,'divya','joshi',4,'Assistant Professor',18000,'2015-01-01','divya@gmail.com','9876543218','mumbai'),
+    -> (110,'neha','kapoor',2,'Professor',60000,'2021-09-09','neha@gmail.com','9876543219','aurangabad');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> insert into works values
+    -> (101,1,5),
+    -> (102,2,4),
+    -> (103,1,3),
+    -> (104,3,6),
+    -> (105,4,2),
+    -> (106,2,4),
+    -> (107,1,1),
+    -> (108,3,7),
+    -> (109,4,5),
+    -> (110,2,2);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> insert into shift values
+    -> (101,'morning',6),
+    -> (102,'evening',5),
+    -> (103,'morning',6),
+    -> (104,'afternoon',4),
+    -> (105,'evening',5),
+    -> (106,'morning',6),
+    -> (107,'afternoon',4),
+    -> (108,'morning',6),
+    -> (109,'evening',5),
+    -> (110,'morning',6);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> select *
+    -> from professors
+    -> where city in ('pune','mumbai')
+    -> and (prof_fname like 'a%' or prof_fname like 'd%');
++---------+------------+------------+---------+---------------------+--------+------------+------------------+------------+--------+
+| prof_id | prof_fname | prof_lname | dept_id | designation         | salary | doj        | email            | phone      | city   |
++---------+------------+------------+---------+---------------------+--------+------------+------------------+------------+--------+
+|     101 | amit       | sharma     |       1 | HOD                 |  50000 | 2015-01-01 | amit@gmail.com   | 9876543210 | pune   |
+|     102 | deepa      | patil      |       2 | Professor           |  40000 | 2016-02-10 | deepa@gmail.com  | 9876543211 | mumbai |
+|     104 | anita      | kulkarni   |       3 | Professor           |  45000 | 2015-01-01 | anita@gmail.com  | 9876543213 | pune   |
+|     105 | dinesh     | rao        |       4 | Lecturer            |  20000 | 2018-05-20 | dinesh@gmail.com | 9876543214 | mumbai |
+|     107 | akash      | verma      |       1 | Lecturer            |  15000 | 2020-07-07 | akash@gmail.com  | 9876543216 | pune   |
+|     109 | divya      | joshi      |       4 | Assistant Professor |  18000 | 2015-01-01 | divya@gmail.com  | 9876543218 | mumbai |
++---------+------------+------------+---------+---------------------+--------+------------+------------------+------------+--------+
+6 rows in set (0.01 sec)
+
+mysql> select count(distinct city) as total_cities
+    -> from professors;
++--------------+
+| total_cities |
++--------------+
+|            6 |
++--------------+
+1 row in set (0.02 sec)
+
+mysql> update professors
+    -> set salary = salary + (salary * 0.05)
+    -> where doj = '2015-01-01';
+Query OK, 3 rows affected (0.01 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> delete from professors
+    -> where city = 'pune';
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`two`.`shift`, CONSTRAINT `shift_ibfk_1` FOREIGN KEY (`prof_id`) REFERENCES `professors` (`prof_id`))
+mysql> select prof_fname
+    -> from professors
+    -> where city = 'pune'
+    ->
+    -> union
+    ->
+    -> select prof_fname
+    -> from professors
+    -> where city = 'mumbai';
++------------+
+| prof_fname |
++------------+
+| amit       |
+| anita      |
+| akash      |
+| deepa      |
+| dinesh     |
+| divya      |
++------------+
+6 rows in set (0.01 sec)
+
+mysql> select *
+    -> from professors
+    -> where salary = (select max(salary) from professors);
++---------+------------+------------+---------+-------------+--------+------------+----------------+------------+------------+
+| prof_id | prof_fname | prof_lname | dept_id | designation | salary | doj        | email          | phone      | city       |
++---------+------------+------------+---------+-------------+--------+------------+----------------+------------+------------+
+|     110 | neha       | kapoor     |       2 | Professor   |  60000 | 2021-09-09 | neha@gmail.com | 9876543219 | aurangabad |
++---------+------------+------------+---------+-------------+--------+------------+----------------+------------+------------+
+1 row in set (0.01 sec)
+
+mysql> select prof_fname
+    -> from professors
+    -> where salary between 10000 and 20000;
++------------+
+| prof_fname |
++------------+
+| dinesh     |
+| akash      |
+| divya      |
++------------+
+3 rows in set (0.00 sec)
+
+mysql> select prof_fname, salary, doj
+    -> from professors
+    -> order by salary desc;
++------------+--------+------------+
+| prof_fname | salary | doj        |
++------------+--------+------------+
+| neha       |  60000 | 2021-09-09 |
+| amit       |  52500 | 2015-01-01 |
+| anita      |  47250 | 2015-01-01 |
+| deepa      |  40000 | 2016-02-10 |
+| priya      |  35000 | 2019-06-11 |
+| rahul      |  30000 | 2017-03-15 |
+| rohit      |  28000 | 2014-08-08 |
+| dinesh     |  20000 | 2018-05-20 |
+| divya      |  18900 | 2015-01-01 |
+| akash      |  15000 | 2020-07-07 |
++------------+--------+------------+
+10 rows in set (0.00 sec)
+
+mysql> select prof_fname, doj, dept_id
+    -> from professors
+    -> where salary in (30000,40000,50000);
++------------+------------+---------+
+| prof_fname | doj        | dept_id |
++------------+------------+---------+
+| deepa      | 2016-02-10 |       2 |
+| rahul      | 2017-03-15 |       1 |
++------------+------------+---------+
+2 rows in set (0.00 sec)
+
+mysql> select *
+    -> from professors p
+    -> join departments d
+    -> on p.dept_id = d.dept_id;
++---------+------------+------------+---------+---------------------+--------+------------+------------------+------------+------------+---------+------------+
+| prof_id | prof_fname | prof_lname | dept_id | designation         | salary | doj        | email            | phone      | city       | dept_id | dept_name  |
++---------+------------+------------+---------+---------------------+--------+------------+------------------+------------+------------+---------+------------+
+|     101 | amit       | sharma     |       1 | HOD                 |  52500 | 2015-01-01 | amit@gmail.com   | 9876543210 | pune       |       1 | computer   |
+|     103 | rahul      | jain       |       1 | Assistant Professor |  30000 | 2017-03-15 | rahul@gmail.com  | 9876543212 | nagpur     |       1 | computer   |
+|     107 | akash      | verma      |       1 | Lecturer            |  15000 | 2020-07-07 | akash@gmail.com  | 9876543216 | pune       |       1 | computer   |
+|     102 | deepa      | patil      |       2 | Professor           |  40000 | 2016-02-10 | deepa@gmail.com  | 9876543211 | mumbai     |       2 | it         |
+|     106 | priya      | shah       |       2 | Professor           |  35000 | 2019-06-11 | priya@gmail.com  | 9876543215 | thane      |       2 | it         |
+|     110 | neha       | kapoor     |       2 | Professor           |  60000 | 2021-09-09 | neha@gmail.com   | 9876543219 | aurangabad |       2 | it         |
+|     104 | anita      | kulkarni   |       3 | Professor           |  47250 | 2015-01-01 | anita@gmail.com  | 9876543213 | pune       |       3 | civil      |
+|     108 | rohit      | patel      |       3 | Professor           |  28000 | 2014-08-08 | rohit@gmail.com  | 9876543217 | nashik     |       3 | civil      |
+|     105 | dinesh     | rao        |       4 | Lecturer            |  20000 | 2018-05-20 | dinesh@gmail.com | 9876543214 | mumbai     |       4 | mechanical |
+|     109 | divya      | joshi      |       4 | Assistant Professor |  18900 | 2015-01-01 | divya@gmail.com  | 9876543218 | mumbai     |       4 | mechanical |
++---------+------------+------------+---------+---------------------+--------+------------+------------------+------------+------------+---------+------------+
+10 rows in set (0.00 sec)
+
+mysql> select p.prof_id, p.prof_fname, s.shift
+    -> from professors p
+    -> join shift s
+    -> on p.prof_id = s.prof_id;
++---------+------------+-----------+
+| prof_id | prof_fname | shift     |
++---------+------------+-----------+
+|     101 | amit       | morning   |
+|     102 | deepa      | evening   |
+|     103 | rahul      | morning   |
+|     104 | anita      | afternoon |
+|     105 | dinesh     | evening   |
+|     106 | priya      | morning   |
+|     107 | akash      | afternoon |
+|     108 | rohit      | morning   |
+|     109 | divya      | evening   |
+|     110 | neha       | morning   |
++---------+------------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> select d.dept_name, p.prof_fname
+    -> from departments d
+    -> join professors p
+    -> on d.dept_id = p.dept_id;
++------------+------------+
+| dept_name  | prof_fname |
++------------+------------+
+| computer   | amit       |
+| computer   | rahul      |
+| computer   | akash      |
+| it         | deepa      |
+| it         | priya      |
+| it         | neha       |
+| civil      | anita      |
+| civil      | rohit      |
+| mechanical | dinesh     |
+| mechanical | divya      |
++------------+------------+
+10 rows in set (0.00 sec)
+
+mysql> select p.prof_fname, d.dept_name
+    -> from professors p
+    -> left join departments d
+    -> on p.dept_id = d.dept_id;
++------------+------------+
+| prof_fname | dept_name  |
++------------+------------+
+| amit       | computer   |
+| deepa      | it         |
+| rahul      | computer   |
+| anita      | civil      |
+| dinesh     | mechanical |
+| priya      | it         |
+| akash      | computer   |
+| rohit      | civil      |
+| divya      | mechanical |
+| neha       | it         |
++------------+------------+
+10 rows in set (0.00 sec)
+
+mysql> select p.prof_fname, d.dept_name, s.shift, p.salary
+    -> from professors p
+    -> join departments d
+    -> on p.dept_id = d.dept_id
+    -> join shift s
+    -> on p.prof_id = s.prof_id
+    -> where p.prof_id = 101;
++------------+-----------+---------+--------+
+| prof_fname | dept_name | shift   | salary |
++------------+-----------+---------+--------+
+| amit       | computer  | morning |  52500 |
++------------+-----------+---------+--------+
+1 row in set (0.00 sec)
+
+mysql> select dept_id, count(*) as total_professors
+    -> from professors
+    -> group by dept_id;
++---------+------------------+
+| dept_id | total_professors |
++---------+------------------+
+|       1 |                3 |
+|       2 |                3 |
+|       3 |                2 |
+|       4 |                2 |
++---------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> select p.prof_id, d.dept_name
+    -> from professors p
+    -> join departments d
+    -> on p.dept_id = d.dept_id
+    -> where d.dept_name = 'computer';
++---------+-----------+
+| prof_id | dept_name |
++---------+-----------+
+|     101 | computer  |
+|     103 | computer  |
+|     107 | computer  |
++---------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select distinct d.dept_name
+    -> from departments d
+    -> join professors p
+    -> on d.dept_id = p.dept_id
+    -> where year(p.doj) = 2015;
++------------+
+| dept_name  |
++------------+
+| computer   |
+| civil      |
+| mechanical |
++------------+
+3 rows in set (0.00 sec)
+
+mysql> create view professor_shift_view as
+    -> select p.prof_fname, s.shift, s.working_hours
+    -> from professors p
+    -> join shift s
+    -> on p.prof_id = s.prof_id;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select * from professor_shift_view;
++------------+-----------+---------------+
+| prof_fname | shift     | working_hours |
++------------+-----------+---------------+
+| amit       | morning   |             6 |
+| deepa      | evening   |             5 |
+| rahul      | morning   |             6 |
+| anita      | afternoon |             4 |
+| dinesh     | evening   |             5 |
+| priya      | morning   |             6 |
+| akash      | afternoon |             4 |
+| rohit      | morning   |             6 |
+| divya      | evening   |             5 |
+| neha       | morning   |             6 |
++------------+-----------+---------------+
+10 rows in set (0.01 sec)
+
+mysql>

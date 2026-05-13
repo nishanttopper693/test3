@@ -1,0 +1,384 @@
+import java.sql.*;
+import java.util.Scanner;
+
+public class Main {
+
+    // Database URL
+    static final String URL =
+            "jdbc:mysql://localhost:3306/book_db";
+
+    // MySQL Username
+    static final String USER = "root";
+
+    // MySQL Password
+    static final String PASSWORD = "Harsh@19";
+
+    static Connection con;
+
+    // =================================================
+    // CONNECT DATABASE
+    // =================================================
+
+    public static void connectDatabase() {
+
+        try {
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            con = DriverManager.getConnection(URL, USER, PASSWORD);
+
+            System.out.println("Database Connected!");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 1. INSERT RECORD
+    // =================================================
+
+    public static void insertBook(String bookName,
+                                  String authorName,
+                                  String publisher,
+                                  int edition,
+                                  int year,
+                                  float rating,
+                                  float price) {
+
+        try {
+
+            String insert =
+                    "INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+            PreparedStatement pst =
+                    con.prepareStatement(insert);
+
+            pst.setString(1, bookName);
+            pst.setString(2, authorName);
+            pst.setString(3, publisher);
+            pst.setInt(4, edition);
+            pst.setInt(5, year);
+            pst.setFloat(6, rating);
+            pst.setFloat(7, price);
+
+            pst.executeUpdate();
+
+            System.out.println("Book Record Inserted!");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 2. DELETE SPECIFIC RECORD
+    // =================================================
+
+    public static void deleteBook(String bookName) {
+
+        try {
+
+            String delete =
+                    "DELETE FROM books WHERE Bookname=?";
+
+            PreparedStatement pst =
+                    con.prepareStatement(delete);
+
+            pst.setString(1, bookName);
+
+            pst.executeUpdate();
+
+            System.out.println("Book Deleted!");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 3. DISPLAY ALL RECORDS
+    // =================================================
+
+    public static void displayAllBooks() {
+
+        try {
+
+            Statement st = con.createStatement();
+
+            ResultSet rs =
+                    st.executeQuery("SELECT * FROM books");
+
+            System.out.println("\nAll Books:");
+
+            while (rs.next()) {
+
+                System.out.println(
+                        rs.getString("Bookname") + " | " +
+                                rs.getString("Author_name") + " | " +
+                                rs.getString("Publisher") + " | " +
+                                rs.getInt("Edition") + " | " +
+                                rs.getInt("Year") + " | " +
+                                rs.getFloat("book_rating") + " | " +
+                                rs.getFloat("price")
+                );
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 4. DISPLAY BOOKS WRITTEN BY KORTH
+    // =================================================
+
+    public static void displayKorthBooks() {
+
+        try {
+
+            String select =
+                    "SELECT * FROM books WHERE Author_name=?";
+
+            PreparedStatement pst =
+                    con.prepareStatement(select);
+
+            pst.setString(1, "Korth");
+
+            ResultSet rs = pst.executeQuery();
+
+            System.out.println("\nBooks Written By Korth:");
+
+            while (rs.next()) {
+
+                System.out.println(
+                        rs.getString("Bookname") + " | " +
+                                rs.getString("Author_name") + " | " +
+                                rs.getString("Publisher") + " | " +
+                                rs.getInt("Edition") + " | " +
+                                rs.getInt("Year") + " | " +
+                                rs.getFloat("book_rating") + " | " +
+                                rs.getFloat("price")
+                );
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 5. INCREASE PRICE BY 5% IF YEAR > 2022
+    // =================================================
+
+    public static void increasePrice() {
+
+        try {
+
+            String update =
+                    "UPDATE books " +
+                            "SET price = price + (price * 0.05) " +
+                            "WHERE Year > 2022";
+
+            PreparedStatement pst =
+                    con.prepareStatement(update);
+
+            pst.executeUpdate();
+
+            System.out.println("Price Increased By 5%!");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 6. DISPLAY BOOKS WITH PRICE > 350
+    // =================================================
+
+    public static void displayExpensiveBooks() {
+
+        try {
+
+            String select =
+                    "SELECT * FROM books WHERE price > 350";
+
+            PreparedStatement pst =
+                    con.prepareStatement(select);
+
+            ResultSet rs = pst.executeQuery();
+
+            System.out.println("\nBooks Having Price Greater Than 350:");
+
+            while (rs.next()) {
+
+                System.out.println(
+                        rs.getString("Bookname") + " | " +
+                                rs.getString("Author_name") + " | " +
+                                rs.getString("Publisher") + " | " +
+                                rs.getInt("Edition") + " | " +
+                                rs.getInt("Year") + " | " +
+                                rs.getFloat("book_rating") + " | " +
+                                rs.getFloat("price")
+                );
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // MAIN METHOD
+    // =================================================
+
+    public static void main(String[] args) {
+
+        connectDatabase();
+
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+
+            System.out.println("\n========== BOOK MENU ==========");
+            System.out.println("1. Insert Book Record");
+            System.out.println("2. Delete Specific Book");
+            System.out.println("3. Display All Books");
+            System.out.println("4. Display Books Written By Korth");
+            System.out.println("5. Increase Price By 5%");
+            System.out.println("6. Display Books With Price > 350");
+            System.out.println("7. Exit");
+
+            System.out.print("Enter Choice: ");
+
+            int choice = sc.nextInt();
+
+            switch (choice) {
+
+                // =================================================
+                // INSERT BOOK
+                // =================================================
+
+                case 1:
+
+                    System.out.print("Enter Book Name: ");
+                    String bookName = sc.next();
+
+                    System.out.print("Enter Author Name: ");
+                    String author = sc.next();
+
+                    System.out.print("Enter Publisher: ");
+                    String publisher = sc.next();
+
+                    System.out.print("Enter Edition: ");
+                    int edition = sc.nextInt();
+
+                    System.out.print("Enter Year: ");
+                    int year = sc.nextInt();
+
+                    System.out.print("Enter Book Rating: ");
+                    float rating = sc.nextFloat();
+
+                    System.out.print("Enter Price: ");
+                    float price = sc.nextFloat();
+
+                    insertBook(bookName,
+                            author,
+                            publisher,
+                            edition,
+                            year,
+                            rating,
+                            price);
+
+                    break;
+
+                // =================================================
+                // DELETE BOOK
+                // =================================================
+
+                case 2:
+
+                    System.out.print("Enter Book Name To Delete: ");
+                    String deleteBook = sc.next();
+
+                    deleteBook(deleteBook);
+
+                    break;
+
+                // =================================================
+                // DISPLAY ALL BOOKS
+                // =================================================
+
+                case 3:
+
+                    displayAllBooks();
+
+                    break;
+
+                // =================================================
+                // DISPLAY KORTH BOOKS
+                // =================================================
+
+                case 4:
+
+                    displayKorthBooks();
+
+                    break;
+
+                // =================================================
+                // INCREASE PRICE
+                // =================================================
+
+                case 5:
+
+                    increasePrice();
+
+                    break;
+
+                // =================================================
+                // DISPLAY BOOKS PRICE > 350
+                // =================================================
+
+                case 6:
+
+                    displayExpensiveBooks();
+
+                    break;
+
+                // =================================================
+                // EXIT
+                // =================================================
+
+                case 7:
+
+                    System.out.println("Program Ended!");
+
+                    try {
+
+                        con.close();
+
+                    } catch (Exception e) {
+
+                        e.printStackTrace();
+                    }
+
+                    return;
+
+                // =================================================
+                // INVALID CHOICE
+                // =================================================
+
+                default:
+
+                    System.out.println("Invalid Choice!");
+            }
+        }
+    }
+}

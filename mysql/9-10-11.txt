@@ -1,0 +1,382 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 16
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database eight;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use eight;
+Database changed
+mysql> create table customer(
+    ->     cust_name varchar(50) primary key,
+    ->     accno int,
+    ->     balance int,
+    ->     city varchar(50)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table loan(
+    ->     loan_no int primary key,
+    ->     branch_name varchar(50),
+    ->     amount int
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table borrower(
+    ->     cust_name varchar(50),
+    ->     loan_no int,
+    ->     creditscore int,
+    ->     foreign key(cust_name) references customer(cust_name),
+    ->     foreign key(loan_no) references loan(loan_no)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> insert into customer values
+    -> ('Rahul',1001,300000,'Pune'),
+    -> ('Priya',1002,450000,'Mumbai'),
+    -> ('Amit',1003,250000,'Nagpur'),
+    -> ('Neha',1004,500000,'Nashik'),
+    -> ('Rohit',1005,350000,'Aurangabad');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> insert into loan values
+    -> (101,'Pune',50000),
+    -> (102,'Mumbai',90000),
+    -> (103,'Nagpur',120000),
+    -> (104,'Nashik',200000),
+    -> (105,'Aurangabad',70000);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> insert into borrower values
+    -> ('Rahul',101,null),
+    -> ('Priya',102,null),
+    -> ('Amit',103,null),
+    -> ('Neha',104,null),
+    -> ('Rohit',105,null);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> delimiter #
+mysql> create function score(amount int,balance int)
+    -> returns int
+    -> deterministic
+    -> begin
+    -> declare sum decimal(10,2);
+    -> set sum=(amount/balance);
+    -> if sum<=0.2 then
+    -> return 5;
+    -> elseif sum<=0.4 then
+    -> return 4;
+    -> elseif sum<=0.6 then
+    -> return 3;
+    -> elseif sum<=0.8 then
+    -> return 2;
+    -> elseif sum<=1 then
+    -> return 1;
+    -> else return 0;
+    -> end if;
+    -> end #
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> delimiter ;
+mysql> delimiter #
+mysql> create procedure calculate_score()
+    -> begin
+    -> declare cname varchar(50);
+    -> declare bal int;
+    -> declare amnt int;
+    -> declare cscore int;
+    -> declare done int default 0;
+    -> declare cur cursor for select c.cust_name, c.balance, l.amount from customer c join borrower b on c.cust_name=b.cust_name join loan l on b.loan_no=l.loan_no;
+    -> declare continue handler for not found begin
+    -> set done=1;
+    -> end;
+    -> open cur;
+    -> read_loop:loop
+    -> fetch cur into cname,bal,amnt;
+    -> if done=1 then
+    -> leave read_loop;
+    -> end if;
+    -> set csore=score(amnt,bal);
+    -> update borrower set creditscore=cscore where cust_name=cname;
+    -> end loop;
+    -> close cur;
+    -> end #
+ERROR 1193 (HY000): Unknown system variable 'csore'
+mysql> delimiter #
+mysql>
+mysql> create procedure cal_credit_score()
+    -> begin
+    ->
+    ->     declare cname varchar(50);
+    ->     declare bal int;
+    ->     declare loanamount int;
+    ->     declare cscore int;
+    ->     declare done int default 0;
+    ->
+    ->     declare cur cursor for
+    ->     select c.cust_name, c.balance, l.amount
+    ->     from customer c
+    ->     join borrower b on c.cust_name = b.cust_name
+    ->     join loan l on b.loan_no = l.loan_no;
+    ->
+    ->     declare continue handler for not found
+    ->     begin
+    ->         set done = 1;
+    ->     end;
+    ->
+    ->     open cur;
+    ->
+    ->     read_loop: loop
+    ->
+    ->         fetch cur into cname, bal, loanamount;
+    ->
+    ->         if done = 1 then
+    ->             leave read_loop;
+    ->         end if;
+    ->
+    ->         set cscore = score(loanamount, bal);
+    ->
+    ->         update borrower
+    ->         set creditscore = cscore
+    ->         where cust_name = cname;
+    ->
+    ->     end loop;
+    ->
+    ->     close cur;
+    ->
+    -> end #
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> call cal_credit_score();
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> select * from borrower;
++-----------+---------+-------------+
+| cust_name | loan_no | creditscore |
++-----------+---------+-------------+
+| Rahul     |     101 |           5 |
+| Priya     |     102 |           5 |
+| Amit      |     103 |           3 |
+| Neha      |     104 |           4 |
+| Rohit     |     105 |           5 |
++-----------+---------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> delimiter #
+mysql>
+mysql> create procedure display_customer_details()
+    -> begin
+    ->
+    ->     declare cname varchar(50);
+    ->     declare bal int;
+    ->     declare loanamount int;
+    ->     declare done int default 0;
+    ->
+    ->     declare cur cursor for
+    ->     select c.cust_name, c.balance, l.amount
+    ->     from customer c
+    ->     join borrower b on c.cust_name = b.cust_name
+    ->     join loan l on b.loan_no = l.loan_no;
+    ->
+    ->     declare continue handler for not found
+    ->     begin
+    ->         set done = 1;
+    ->     end;
+    ->
+    ->     open cur;
+    ->
+    ->     read_loop: loop
+    ->
+    ->         fetch cur into cname, bal, loanamount;
+    ->
+    ->         if done = 1 then
+    ->             leave read_loop;
+    ->         end if;
+    ->
+    ->         select cname as Customer_Name,
+    ->                bal as Balance,
+    ->                loanamount as Loan_Amount;
+    ->
+    ->     end loop;
+    ->
+    ->     close cur;
+    ->
+    -> end #
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> call display_customer_details();
++---------------+---------+-------------+
+| Customer_Name | Balance | Loan_Amount |
++---------------+---------+-------------+
+| Amit          |  250000 |      120000 |
++---------------+---------+-------------+
+1 row in set (0.00 sec)
+
++---------------+---------+-------------+
+| Customer_Name | Balance | Loan_Amount |
++---------------+---------+-------------+
+| Neha          |  500000 |      200000 |
++---------------+---------+-------------+
+1 row in set (0.01 sec)
+
++---------------+---------+-------------+
+| Customer_Name | Balance | Loan_Amount |
++---------------+---------+-------------+
+| Priya         |  450000 |       90000 |
++---------------+---------+-------------+
+1 row in set (0.02 sec)
+
++---------------+---------+-------------+
+| Customer_Name | Balance | Loan_Amount |
++---------------+---------+-------------+
+| Rahul         |  300000 |       50000 |
++---------------+---------+-------------+
+1 row in set (0.04 sec)
+
++---------------+---------+-------------+
+| Customer_Name | Balance | Loan_Amount |
++---------------+---------+-------------+
+| Rohit         |  350000 |       70000 |
++---------------+---------+-------------+
+1 row in set (0.05 sec)
+
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> create table borrower_new(
+    ->     cust_name varchar(50),
+    ->     loan_no int,
+    ->     foreign key(cust_name) references customer(cust_name),
+    ->     foreign key(loan_no) references loan(loan_no)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into borrower_new values
+    -> ('Rahul',101),
+    -> ('Priya',102),
+    -> ('Amit',103),
+    -> ('Neha',104),
+    -> ('Rohit',105);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> alter table borrower_new
+    -> add creditscore int;
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> delimiter #
+mysql>
+mysql> create function credit_score(amount int, balance int)
+    -> returns int
+    -> deterministic
+    ->
+    -> begin
+    ->
+    ->     declare percent_value int;
+    ->
+    ->     set percent_value = (amount * 100) / balance;
+    ->
+    ->     if percent_value <= 20 then
+    ->         return 5;
+    ->
+    ->     elseif percent_value <= 40 then
+    ->         return 4;
+    ->
+    ->     elseif percent_value <= 60 then
+    ->         return 3;
+    ->
+    ->     elseif percent_value <= 80 then
+    ->         return 2;
+    ->
+    ->     elseif percent_value <= 100 then
+    ->         return 1;
+    ->
+    ->     else
+    ->         return 0;
+    ->
+    ->     end if;
+    ->
+    -> end #
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> delimiter #
+mysql>
+mysql> create procedure generate_credit_score()
+    -> begin
+    ->
+    ->     declare cname varchar(50);
+    ->     declare bal int;
+    ->     declare loanamount int;
+    ->     declare cscore int;
+    ->     declare done int default 0;
+    ->
+    ->     declare cur cursor for
+    ->     select c.cust_name, c.balance, l.amount
+    ->     from customer c
+    ->     join borrower_new b on c.cust_name = b.cust_name
+    ->     join loan l on b.loan_no = l.loan_no;
+    ->
+    ->     declare continue handler for not found
+    ->     begin
+    ->         set done = 1;
+    ->     end;
+    ->
+    ->     open cur;
+    ->
+    ->     read_loop: loop
+    ->
+    ->         fetch cur into cname, bal, loanamount;
+    ->
+    ->         if done = 1 then
+    ->             leave read_loop;
+    ->         end if;
+    ->
+    ->         set cscore = credit_score(loanamount, bal);
+    ->
+    ->         update borrower_new
+    ->         set creditscore = cscore
+    ->         where cust_name = cname;
+    ->
+    ->     end loop;
+    ->
+    ->     close cur;
+    ->
+    -> end #
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> call generate_credit_score();
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select * from borrower_new;
++-----------+---------+-------------+
+| cust_name | loan_no | creditscore |
++-----------+---------+-------------+
+| Rahul     |     101 |           5 |
+| Priya     |     102 |           5 |
+| Amit      |     103 |           3 |
+| Neha      |     104 |           4 |
+| Rohit     |     105 |           5 |
++-----------+---------+-------------+
+5 rows in set (0.00 sec)
+
+mysql>

@@ -1,0 +1,377 @@
+import java.sql.*;
+import java.util.Scanner;
+
+public class Main {
+
+    // Database URL
+    static final String URL = "jdbc:mysql://localhost:3306/movie";
+
+    // MySQL Username
+    static final String USER = "root";
+
+    // MySQL Password
+    static final String PASSWORD = "Harsh@19";
+
+    static Connection con;
+
+    // =================================================
+    // CONNECT DATABASE
+    // =================================================
+
+    public static void connectDatabase() {
+
+        try {
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            con = DriverManager.getConnection(URL, USER, PASSWORD);
+
+            System.out.println("Database Connected!");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 1. INSERT RECORD
+    // =================================================
+
+    public static void insertMovie(int id,
+                                   String movieName,
+                                   String directorName,
+                                   float rating,
+                                   String releaseDate) {
+
+        try {
+
+            String insert =
+                    "INSERT INTO movies VALUES (?, ?, ?, ?, ?)";
+
+            PreparedStatement pst =
+                    con.prepareStatement(insert);
+
+            pst.setInt(1, id);
+            pst.setString(2, movieName);
+            pst.setString(3, directorName);
+            pst.setFloat(4, rating);
+            pst.setDate(5, Date.valueOf(releaseDate));
+
+            pst.executeUpdate();
+
+            System.out.println("Record Inserted!");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 2. DISPLAY ALL RECORDS
+    // =================================================
+
+    public static void displayAllMovies() {
+
+        try {
+
+            Statement st = con.createStatement();
+
+            ResultSet rs =
+                    st.executeQuery("SELECT * FROM movies");
+
+            System.out.println("\nAll Movies:");
+
+            while (rs.next()) {
+
+                System.out.println(
+                        rs.getInt("movie_id") + " | " +
+                                rs.getString("movie_name") + " | " +
+                                rs.getString("director_name") + " | " +
+                                rs.getFloat("star_rating") + " | " +
+                                rs.getDate("release_date")
+                );
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 3. UPDATE STAR RATING OF XYZ MOVIE
+    // =================================================
+
+    public static void updateRating(String movieName,
+                                    float newRating) {
+
+        try {
+
+            String update =
+                    "UPDATE movies SET star_rating=? WHERE movie_name=?";
+
+            PreparedStatement pst =
+                    con.prepareStatement(update);
+
+            pst.setFloat(1, newRating);
+            pst.setString(2, movieName);
+
+            pst.executeUpdate();
+
+            System.out.println("Rating Updated!");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 4. DISPLAY MOVIES DIRECTED BY ABC
+    // =================================================
+
+    public static void displayDirectorMovies(String directorName) {
+
+        try {
+
+            String select =
+                    "SELECT * FROM movies WHERE director_name=?";
+
+            PreparedStatement pst =
+                    con.prepareStatement(select);
+
+            pst.setString(1, directorName);
+
+            ResultSet rs = pst.executeQuery();
+
+            System.out.println("\nMovies Directed By " + directorName + ":");
+
+            while (rs.next()) {
+
+                System.out.println(
+                        rs.getInt("movie_id") + " | " +
+                                rs.getString("movie_name") + " | " +
+                                rs.getString("director_name") + " | " +
+                                rs.getFloat("star_rating") + " | " +
+                                rs.getDate("release_date")
+                );
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 5. DELETE SPECIFIC RECORD
+    // =================================================
+
+    public static void deleteMovie(String movieName) {
+
+        try {
+
+            String delete =
+                    "DELETE FROM movies WHERE movie_name=?";
+
+            PreparedStatement pst =
+                    con.prepareStatement(delete);
+
+            pst.setString(1, movieName);
+
+            pst.executeUpdate();
+
+            System.out.println("Movie Deleted!");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // 6. DISPLAY MOVIES RELEASED IN 2020
+    // =================================================
+
+    public static void display2020Movies() {
+
+        try {
+
+            String select =
+                    "SELECT * FROM movies " +
+                            "WHERE YEAR(release_date)=2020";
+
+            PreparedStatement pst =
+                    con.prepareStatement(select);
+
+            ResultSet rs = pst.executeQuery();
+
+            System.out.println("\nMovies Released In 2020:");
+
+            while (rs.next()) {
+
+                System.out.println(
+                        rs.getInt("movie_id") + " | " +
+                                rs.getString("movie_name") + " | " +
+                                rs.getString("director_name") + " | " +
+                                rs.getFloat("star_rating") + " | " +
+                                rs.getDate("release_date")
+                );
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // =================================================
+    // MAIN METHOD
+    // =================================================
+
+    public static void main(String[] args) {
+
+        connectDatabase();
+
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+
+            System.out.println("\n========== MOVIE MENU ==========");
+            System.out.println("1. Insert Record");
+            System.out.println("2. Display All Records");
+            System.out.println("3. Update Star Rating of Movie");
+            System.out.println("4. Display Movies Directed By ABC");
+            System.out.println("5. Delete Specific Movie");
+            System.out.println("6. Display Movies Released In 2020");
+            System.out.println("7. Exit");
+
+            System.out.print("Enter Choice: ");
+
+            int choice = sc.nextInt();
+
+            switch (choice) {
+
+                // =================================================
+                // INSERT RECORD
+                // =================================================
+
+                case 1:
+
+                    System.out.print("Enter Movie ID: ");
+                    int id = sc.nextInt();
+
+                    System.out.print("Enter Movie Name: ");
+                    String movieName = sc.next();
+
+                    System.out.print("Enter Director Name: ");
+                    String directorName = sc.next();
+
+                    System.out.print("Enter Star Rating: ");
+                    float rating = sc.nextFloat();
+
+                    System.out.print("Enter Release Date (yyyy-mm-dd): ");
+                    String releaseDate = sc.next();
+
+                    insertMovie(id,
+                            movieName,
+                            directorName,
+                            rating,
+                            releaseDate);
+
+                    break;
+
+                // =================================================
+                // DISPLAY ALL RECORDS
+                // =================================================
+
+                case 2:
+
+                    displayAllMovies();
+
+                    break;
+
+                // =================================================
+                // UPDATE STAR RATING
+                // =================================================
+
+                case 3:
+
+                    System.out.print("Enter Movie Name: ");
+                    String updateMovie = sc.next();
+
+                    System.out.print("Enter New Rating: ");
+                    float newRating = sc.nextFloat();
+
+                    updateRating(updateMovie, newRating);
+
+                    break;
+
+                // =================================================
+                // DISPLAY MOVIES BY DIRECTOR
+                // =================================================
+
+                case 4:
+
+                    System.out.print("Enter Director Name: ");
+                    String director = sc.next();
+
+                    displayDirectorMovies(director);
+
+                    break;
+
+                // =================================================
+                // DELETE MOVIE
+                // =================================================
+
+                case 5:
+
+                    System.out.print("Enter Movie Name To Delete: ");
+                    String deleteMovie = sc.next();
+
+                    deleteMovie(deleteMovie);
+
+                    break;
+
+                // =================================================
+                // DISPLAY MOVIES RELEASED IN 2020
+                // =================================================
+
+                case 6:
+
+                    display2020Movies();
+
+                    break;
+
+                // =================================================
+                // EXIT
+                // =================================================
+
+                case 7:
+
+                    System.out.println("Program Ended!");
+
+                    try {
+
+                        con.close();
+
+                    } catch (Exception e) {
+
+                        e.printStackTrace();
+                    }
+
+                    return;
+
+                // =================================================
+                // INVALID CHOICE
+                // =================================================
+
+                default:
+
+                    System.out.println("Invalid Choice!");
+            }
+        }
+    }
+}

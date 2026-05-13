@@ -1,0 +1,863 @@
+Please enter a MongoDB connection string (Default: mongodb://localhost/): mongodb://localhost:27017
+mongodb://localhost:27017
+Current Mongosh Log ID: 6a036b9e585f570ec6abc113
+Connecting to:          mongodb://localhost:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          7.0.31
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-12T09:54:35.618+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use bookdb;
+switched to db bookdb
+bookdb> db.Book.insertMany([
+|
+| {
+|     Bookname: "Fundamental C",
+|
+|     subjectName: "Programming",
+|
+|     Author: "Balkrishna",
+|
+|     Publisher: "Tech Publications",
+|
+|     Edition: 2,
+|
+|     Year: 2020,
+|
+|     price: 650
+| },
+|
+| {
+|     Bookname: "Database Management System",
+|
+|     subjectName: "Database",
+|
+|     Author: "Ravi Shah",
+|
+|     Publisher: "Pearson",
+|
+|     Edition: 3,
+|
+|     Year: 2024,
+|
+|     price: 850
+| },
+|
+| {
+|     Bookname: "Advanced Java",
+|
+|     subjectName: "Programming",
+|
+|     Author: "Anita Verma",
+|
+|     Publisher: "McGraw Hill",
+|
+|     Edition: 1,
+|
+|     Year: 2018,
+|
+|     price: 450
+| },
+|
+| {
+|     Bookname: "Operating Systems",
+|
+|     subjectName: "System",
+|
+|     Author: "Rahul Sharma",
+|
+|     Publisher: "Oxford",
+|
+|     Edition: 5,
+|
+|     Year: 2026,
+|
+|     price: 700
+| },
+|
+| {
+|     Bookname: "Data Structures",
+|
+|     subjectName: "Programming",
+|
+|     Author: "Balkrishna",
+|
+|     Publisher: "ABC Publishers",
+|
+|     Edition: 4,
+|
+|     Year: 2023,
+|
+|     price: 550
+| }
+|
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a036bbc585f570ec6abc114'),
+    '1': ObjectId('6a036bbc585f570ec6abc115'),
+    '2': ObjectId('6a036bbc585f570ec6abc116'),
+    '3': ObjectId('6a036bbc585f570ec6abc117'),
+    '4': ObjectId('6a036bbc585f570ec6abc118')
+  }
+}
+bookdb> db.Book.find().pretty()
+[
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc114'),
+    Bookname: 'Fundamental C',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'Tech Publications',
+    Edition: 2,
+    Year: 2020,
+    price: 650
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc115'),
+    Bookname: 'Database Management System',
+    subjectName: 'Database',
+    Author: 'Ravi Shah',
+    Publisher: 'Pearson',
+    Edition: 3,
+    Year: 2024,
+    price: 850
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc116'),
+    Bookname: 'Advanced Java',
+    subjectName: 'Programming',
+    Author: 'Anita Verma',
+    Publisher: 'McGraw Hill',
+    Edition: 1,
+    Year: 2018,
+    price: 450
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc117'),
+    Bookname: 'Operating Systems',
+    subjectName: 'System',
+    Author: 'Rahul Sharma',
+    Publisher: 'Oxford',
+    Edition: 5,
+    Year: 2026,
+    price: 700
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc118'),
+    Bookname: 'Data Structures',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'ABC Publishers',
+    Edition: 4,
+    Year: 2023,
+    price: 550
+  }
+]
+bookdb> db.Book.find({
+|
+|     Author: "Balkrishna",
+|
+|     Bookname: "Fundamental C"
+| thor_1
+| }).explain("executionStats")
+{uthor_1_Bookname_1
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'bookdb.Book',
+    indexFilterSet: false,
+    parsedQuery: {
+      '$and': [
+        { Author: { '$eq': 'Balkrishna' } },
+        { Bookname: { '$eq': 'Fundamental C' } }
+      ]
+    },
+    queryHash: '887EC149',
+    planCacheKey: '97271A5A',
+    optimizationTimeMillis: 55,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    winningPlan: {
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: { Author: 1, Bookname: 1 },
+        indexName: 'Author_1_Bookname_1',
+        isMultiKey: false,
+        multiKeyPaths: { Author: [], Bookname: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          Author: [ '["Balkrishna", "Balkrishna"]' ],
+          Bookname: [ '["Fundamental C", "Fundamental C"]' ]
+        }
+      }
+    },
+    rejectedPlans: [
+      {
+        stage: 'FETCH',
+        filter: { Bookname: { '$eq': 'Fundamental C' } },
+        inputStage: {
+          stage: 'IXSCAN',
+          keyPattern: { Author: 1 },
+          indexName: 'Author_1',
+          isMultiKey: false,
+          multiKeyPaths: { Author: [] },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: { Author: [ '["Balkrishna", "Balkrishna"]' ] }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 1,
+    executionTimeMillis: 55,
+    totalKeysExamined: 1,
+    totalDocsExamined: 1,
+    executionStages: {
+      stage: 'FETCH',
+      nReturned: 1,
+      executionTimeMillisEstimate: 10,
+      works: 3,
+      advanced: 1,
+      needTime: 0,
+      needYield: 0,
+      saveState: 2,
+      restoreState: 2,
+      isEOF: 1,
+      docsExamined: 1,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 1,
+        executionTimeMillisEstimate: 10,
+        works: 2,
+        advanced: 1,
+        needTime: 0,
+        needYield: 0,
+        saveState: 2,
+        restoreState: 2,
+        isEOF: 1,
+        keyPattern: { Author: 1, Bookname: 1 },
+        indexName: 'Author_1_Bookname_1',
+        isMultiKey: false,
+        multiKeyPaths: { Author: [], Bookname: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          Author: [ '["Balkrishna", "Balkrishna"]' ],
+          Bookname: [ '["Fundamental C", "Fundamental C"]' ]
+        },
+        keysExamined: 1,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  command: {
+    find: 'Book',
+    filter: { Author: 'Balkrishna', Bookname: 'Fundamental C' },
+    '$db': 'bookdb'
+  },
+  serverInfo: {
+    host: 'DESKTOP-IP7LKCQ',
+    port: 27017,
+    version: '7.0.31',
+    gitVersion: '6a3bdfa2794c261d3ce011c74f818e970e563609'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'forceClassicEngine'
+  },
+  ok: 1
+}
+bookdb> db.Book.find({
+|
+|     Author: "Balkrishna",
+|
+|     Bookname: "Fundamental C"
+|
+| }).explain("executionStats")
+{uthor_1_Bookname_1
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'bookdb.Book',
+    indexFilterSet: false,
+    parsedQuery: {
+      '$and': [
+        { Author: { '$eq': 'Balkrishna' } },
+        { Bookname: { '$eq': 'Fundamental C' } }
+      ]
+    },
+    queryHash: '887EC149',
+    planCacheKey: '97271A5A',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    winningPlan: {
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: { Author: 1, Bookname: 1 },
+        indexName: 'Author_1_Bookname_1',
+        isMultiKey: false,
+        multiKeyPaths: { Author: [], Bookname: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          Author: [ '["Balkrishna", "Balkrishna"]' ],
+          Bookname: [ '["Fundamental C", "Fundamental C"]' ]
+        }
+      }
+    },
+    rejectedPlans: [
+      {
+        stage: 'FETCH',
+        filter: { Bookname: { '$eq': 'Fundamental C' } },
+        inputStage: {
+          stage: 'IXSCAN',
+          keyPattern: { Author: 1 },
+          indexName: 'Author_1',
+          isMultiKey: false,
+          multiKeyPaths: { Author: [] },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: { Author: [ '["Balkrishna", "Balkrishna"]' ] }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 1,
+    executionTimeMillis: 0,
+    totalKeysExamined: 1,
+    totalDocsExamined: 1,
+    executionStages: {
+      stage: 'FETCH',
+      nReturned: 1,
+      executionTimeMillisEstimate: 0,
+      works: 3,
+      advanced: 1,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      docsExamined: 1,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 1,
+        executionTimeMillisEstimate: 0,
+        works: 2,
+        advanced: 1,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        keyPattern: { Author: 1, Bookname: 1 },
+        indexName: 'Author_1_Bookname_1',
+        isMultiKey: false,
+        multiKeyPaths: { Author: [], Bookname: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          Author: [ '["Balkrishna", "Balkrishna"]' ],
+          Bookname: [ '["Fundamental C", "Fundamental C"]' ]
+        },
+        keysExamined: 1,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  command: {
+    find: 'Book',
+    filter: { Author: 'Balkrishna', Bookname: 'Fundamental C' },
+    '$db': 'bookdb'
+  },
+  serverInfo: {
+    host: 'DESKTOP-IP7LKCQ',
+    port: 27017,
+    version: '7.0.31',
+    gitVersion: '6a3bdfa2794c261d3ce011c74f818e970e563609'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'forceClassicEngine'
+  },
+  ok: 1
+}
+bookdb> db.Book.find()
+[
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc114'),
+    Bookname: 'Fundamental C',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'Tech Publications',
+    Edition: 2,
+    Year: 2020,
+    price: 650
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc115'),
+    Bookname: 'Database Management System',
+    subjectName: 'Database',
+    Author: 'Ravi Shah',
+    Publisher: 'Pearson',
+    Edition: 3,
+    Year: 2024,
+    price: 850
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc116'),
+    Bookname: 'Advanced Java',
+    subjectName: 'Programming',
+    Author: 'Anita Verma',
+    Publisher: 'McGraw Hill',
+    Edition: 1,
+    Year: 2018,
+    price: 450
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc117'),
+    Bookname: 'Operating Systems',
+    subjectName: 'System',
+    Author: 'Rahul Sharma',
+    Publisher: 'Oxford',
+    Edition: 5,
+    Year: 2026,
+    price: 700
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc118'),
+    Bookname: 'Data Structures',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'ABC Publishers',
+    Edition: 4,
+    Year: 2023,
+    price: 550
+  }
+]
+bookdb>
+
+bookdb> .sort({
+Invalid REPL keyword
+bookdb>
+
+bookdb>     Year: -1
+-1
+bookdb>
+
+bookdb> })
+Uncaught:
+SyntaxError: Unexpected token (1:0)
+
+> 1 | })
+    | ^
+  2 |
+
+bookdb>
+
+bookdb> db.Book.find()
+[nvalid REPL keyword
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc114'),
+    Bookname: 'Fundamental C',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'Tech Publications',
+    Edition: 2,
+    Year: 2020,
+    price: 650
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc115'),
+    Bookname: 'Database Management System',
+    subjectName: 'Database',
+    Author: 'Ravi Shah',
+    Publisher: 'Pearson',
+    Edition: 3,
+    Year: 2024,
+    price: 850
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc116'),
+    Bookname: 'Advanced Java',
+    subjectName: 'Programming',
+    Author: 'Anita Verma',
+    Publisher: 'McGraw Hill',
+    Edition: 1,
+    Year: 2018,
+    price: 450
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc117'),
+    Bookname: 'Operating Systems',
+    subjectName: 'System',
+    Author: 'Rahul Sharma',
+    Publisher: 'Oxford',
+    Edition: 5,
+    Year: 2026,
+    price: 700
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc118'),
+    Bookname: 'Data Structures',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'ABC Publishers',
+    Edition: 4,
+    Year: 2023,
+    price: 550
+  }
+]
+bookdb>
+
+bookdb> .sort({
+Invalid REPL keyword
+bookdb>
+
+bookdb>     Year: -1
+-1
+bookdb>
+
+bookdb> })
+Uncaught:
+SyntaxError: Unexpected token (1:0)
+
+> 1 | })
+    | ^
+  2 |
+
+bookdb>
+
+bookdb> .limit(1)
+Invalid REPL keyword
+bookdb>
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+bookdb> db.Book.find()
+[
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc114'),
+    Bookname: 'Fundamental C',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'Tech Publications',
+    Edition: 2,
+    Year: 2020,
+    price: 650
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc115'),
+    Bookname: 'Database Management System',
+    subjectName: 'Database',
+    Author: 'Ravi Shah',
+    Publisher: 'Pearson',
+    Edition: 3,
+    Year: 2024,
+    price: 850
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc116'),
+    Bookname: 'Advanced Java',
+    subjectName: 'Programming',
+    Author: 'Anita Verma',
+    Publisher: 'McGraw Hill',
+    Edition: 1,
+    Year: 2018,
+    price: 450
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc117'),
+    Bookname: 'Operating Systems',
+    subjectName: 'System',
+    Author: 'Rahul Sharma',
+    Publisher: 'Oxford',
+    Edition: 5,
+    Year: 2026,
+    price: 700
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc118'),
+    Bookname: 'Data Structures',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'ABC Publishers',
+    Edition: 4,
+    Year: 2023,
+    price: 550
+  }
+]
+bookdb>
+
+bookdb> .sort({
+Invalid REPL keyword
+bookdb>
+
+bookdb>     Year: -1
+-1
+bookdb>
+
+bookdb> })
+Uncaught:
+SyntaxError: Unexpected token (1:0)
+
+> 1 | })
+    | ^
+  2 |
+
+bookdb>
+
+bookdb> .limit(1)
+Invalid REPL keyword
+bookdb> db.Book.find({
+|
+|     price: {
+|         $gt: 500
+|     }
+|
+| })
+[
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc114'),
+    Bookname: 'Fundamental C',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'Tech Publications',
+    Edition: 2,
+    Year: 2020,
+    price: 650
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc115'),
+    Bookname: 'Database Management System',
+    subjectName: 'Database',
+    Author: 'Ravi Shah',
+    Publisher: 'Pearson',
+    Edition: 3,
+    Year: 2024,
+    price: 850
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc117'),
+    Bookname: 'Operating Systems',
+    subjectName: 'System',
+    Author: 'Rahul Sharma',
+    Publisher: 'Oxford',
+    Edition: 5,
+    Year: 2026,
+    price: 700
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc118'),
+    Bookname: 'Data Structures',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'ABC Publishers',
+    Edition: 4,
+    Year: 2023,
+    price: 550
+  }
+]
+bookdb> db.Book.updateOne(
+|
+| {
+|     Bookname: "Fundamental C"
+| },
+|
+| {
+|     $set: {
+|         price: 750
+|     }
+| }
+|
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+bookdb> db.Book.aggregate([
+|
+| {   price: {
+|     $group: {500
+|     }
+|         _id: null,
+| })
+|         average_price: {tedCount: 1 }
+|             $avg: "$price"
+|         }
+|     }
+| }
+|
+| ])
+[ { _id: null, average_price: 712.5 } ]
+bookdb> db.Book.aggregate([
+|
+| {
+|     $group: {
+|
+|         _id: "$subjectName",
+|
+|         total_books: {
+|             $sum: 1
+|         }
+|     }
+| }
+|
+| ])
+[
+  { _id: 'Programming', total_books: 2 },
+  { _id: 'Database', total_books: 1 },
+  { _id: 'System', total_books: 1 }
+]
+bookdb> db.Book.find({
+|
+|     price: {
+|
+|         $gte: 500,
+|
+|         $lte: 700
+|     }
+|
+| })
+[
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc117'),
+    Bookname: 'Operating Systems',
+    subjectName: 'System',
+    Author: 'Rahul Sharma',
+    Publisher: 'Oxford',
+    Edition: 5,
+    Year: 2026,
+    price: 700
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc118'),
+    Bookname: 'Data Structures',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'ABC Publishers',
+    Edition: 4,
+    Year: 2023,
+    price: 550
+  }
+]
+bookdb> db.Book.find()
+[
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc114'),
+    Bookname: 'Fundamental C',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'Tech Publications',
+    Edition: 2,
+    Year: 2020,
+    price: 750
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc115'),
+    Bookname: 'Database Management System',
+    subjectName: 'Database',
+    Author: 'Ravi Shah',
+    Publisher: 'Pearson',
+    Edition: 3,
+    Year: 2024,
+    price: 850
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc117'),
+    Bookname: 'Operating Systems',
+    subjectName: 'System',
+    Author: 'Rahul Sharma',
+    Publisher: 'Oxford',
+    Edition: 5,
+    Year: 2026,
+    price: 700
+  },
+  {
+    _id: ObjectId('6a036bbc585f570ec6abc118'),
+    Bookname: 'Data Structures',
+    subjectName: 'Programming',
+    Author: 'Balkrishna',
+    Publisher: 'ABC Publishers',
+    Edition: 4,
+    Year: 2023,
+    price: 550
+  }
+]
+bookdb>
+
+bookdb> .sort({
+Invalid REPL keyword
+bookdb>
+
+bookdb>     Year: -1
+-1
+bookdb>
+
+bookdb> })
+Uncaught:
+SyntaxError: Unexpected token (1:0)
+
+> 1 | })
+    | ^
+  2 |
+
+bookdb>
+{
+  nIndexesWas: 2,_id: 1 }, name: '_id_' },
+  msg: 'non-_id indexes dropped for collection',,
+  ok: 1xesWas: 3, ok: 1 }1, Bookname: 1 }, name: 'Author_1_Bookname_1' }
+}

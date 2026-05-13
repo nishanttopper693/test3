@@ -1,0 +1,378 @@
+Please enter a MongoDB connection string (Default: mongodb://localhost/): mongodb://localhost:27017
+mongodb://localhost:27017
+Current Mongosh Log ID: 6a03589d04544ac346abc113
+Connecting to:          mongodb://localhost:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          7.0.31
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-12T09:54:35.618+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use librarydb;
+switched to db librarydb
+librarydb> db.Book.insertMany([
+|
+| {
+|     Bookname: "Database Management System",
+|
+|     Authors: [
+|         "Balkrishna",
+|         "Ravi Shah"
+|     ],
+|
+|     Publisher: "Tech Publications",
+|
+|     Edition: 3,
+|
+|     Year: 2018,
+|
+|     book_rating: 4.8,
+|
+|     no_of_copies: 50
+| },
+|
+| {
+|     Bookname: "Fundamental C",
+|
+|     Authors: [
+|         "Balkrishna"
+|     ],
+|
+|     Publisher: "ABC Publishers",
+|
+|     Edition: 2,
+|
+|     Year: 2020,
+|
+|     book_rating: 4.2,
+|
+|     no_of_copies: 40
+| },
+|
+| {
+|     Bookname: "Advanced Database",
+|
+|     Authors: [
+|         "Kiran Patel"
+|     ],
+|
+|     Publisher: "Pearson",
+|
+|     Edition: 1,
+|
+|     Year: 2018,
+|
+|     book_rating: 4.7,
+|
+|     no_of_copies: 35
+| },
+|
+| {
+|     Bookname: "Java Programming",
+|
+|     Authors: [
+|         "Rahul Sharma"
+|     ],
+|
+|     Publisher: "McGraw Hill",
+|
+|     Edition: 5,
+|
+|     Year: 1995,
+|
+|     book_rating: 3.9,
+|
+|     no_of_copies: 20
+| },
+|
+| {
+|     Bookname: "Data Structures",
+|
+|     Authors: [
+|         "Anita Verma"
+|     ],
+|
+|     Publisher: "Tech Publications",
+|
+|     Edition: 4,
+|
+|     Year: 2026,
+|
+|     book_rating: 4.9,
+|
+|     no_of_copies: 60
+| }
+|
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a03593b04544ac346abc114'),
+    '1': ObjectId('6a03593b04544ac346abc115'),
+    '2': ObjectId('6a03593b04544ac346abc116'),
+    '3': ObjectId('6a03593b04544ac346abc117'),
+    '4': ObjectId('6a03593b04544ac346abc118')
+  }
+}
+librarydb> db.Book.find().pretty()
+[
+  { exit, press Ctrl+C again or Ctrl+D or type .exit)
+    _id: ObjectId('6a03593b04544ac346abc114'),
+    Bookname: 'Database Management System',
+    Authors: [ 'Balkrishna', 'Ravi Shah' ],
+    Publisher: 'Tech Publications',
+    Edition: 3,
+    Year: 2018,
+    book_rating: 4.8,
+    no_of_copies: 50
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc115'),
+    Bookname: 'Fundamental C',
+    Authors: [ 'Balkrishna' ],
+    Publisher: 'ABC Publishers',
+    Edition: 2,
+    Year: 2020,
+    book_rating: 4.2,
+    no_of_copies: 40
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc116'),
+    Bookname: 'Advanced Database',
+    Authors: [ 'Kiran Patel' ],
+    Publisher: 'Pearson',
+    Edition: 1,
+    Year: 2018,
+    book_rating: 4.7,
+    no_of_copies: 35
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc117'),
+    Bookname: 'Java Programming',
+    Authors: [ 'Rahul Sharma' ],
+    Publisher: 'McGraw Hill',
+    Edition: 5,
+    Year: 1995,
+    book_rating: 3.9,
+    no_of_copies: 20
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc118'),
+    Bookname: 'Data Structures',
+    Authors: [ 'Anita Verma' ],
+    Publisher: 'Tech Publications',
+    Edition: 4,
+    Year: 2026,
+    book_rating: 4.9,
+    no_of_copies: 60
+  }
+]
+librarydb> db.Book.find({
+| Bookname:/Database/i
+| })
+[
+  {
+    _id: ObjectId('6a03593b04544ac346abc114'),
+    Bookname: 'Database Management System',
+    Authors: [ 'Balkrishna', 'Ravi Shah' ],
+    Publisher: 'Tech Publications',
+    Edition: 3,
+    Year: 2018,
+    book_rating: 4.8,
+    no_of_copies: 50
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc116'),
+    Bookname: 'Advanced Database',
+    Authors: [ 'Kiran Patel' ],
+    Publisher: 'Pearson',
+    Edition: 1,
+    Year: 2018,
+    book_rating: 4.7,
+    no_of_copies: 35
+  }
+]
+librarydb> db.Book.find({
+| Authors:"Balkrishna",
+| Bookname:"Fundamentals C"
+| })
+
+librarydb> db.Book.find({
+|
+|     Authors: "Balkrishna",
+|
+|     Bookname: "Fundamental C"
+|
+| })
+[
+  {
+    _id: ObjectId('6a03593b04544ac346abc115'),
+    Bookname: 'Fundamental C',
+    Authors: [ 'Balkrishna' ],
+    Publisher: 'ABC Publishers',
+    Edition: 2,
+    Year: 2020,
+    book_rating: 4.2,
+    no_of_copies: 40
+  }
+]
+librarydb> db.Book.countDocuments({
+| book_rating:{ $gt:4.5}
+| })
+3
+librarydb> db.Book.deleteMany({
+| Year:{$lt:1999}
+| })
+{ acknowledged: true, deletedCount: 1 }
+librarydb> db.Book.updateMany({
+| { Year:2026 },
+Uncaught:
+SyntaxError: Unexpected token (2:0)
+
+  1 | db.Book.updateMany({
+> 2 | { Year:2026 },
+    | ^
+  3 |
+
+librarydb> db.Book.updateMany({ Year:2026 }, {$inc:{ no_of_copies:-5}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+librarydb> db.Book.find({
+|
+|     book_rating: {
+|         $gt: 4.0
+|     }
+|
+| })
+[
+  {
+    _id: ObjectId('6a03593b04544ac346abc114'),
+    Bookname: 'Database Management System',
+    Authors: [ 'Balkrishna', 'Ravi Shah' ],
+    Publisher: 'Tech Publications',
+    Edition: 3,
+    Year: 2018,
+    book_rating: 4.8,
+    no_of_copies: 50
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc115'),
+    Bookname: 'Fundamental C',
+    Authors: [ 'Balkrishna' ],
+    Publisher: 'ABC Publishers',
+    Edition: 2,
+    Year: 2020,
+    book_rating: 4.2,
+    no_of_copies: 40
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc116'),
+    Bookname: 'Advanced Database',
+    Authors: [ 'Kiran Patel' ],
+    Publisher: 'Pearson',
+    Edition: 1,
+    Year: 2018,
+    book_rating: 4.7,
+    no_of_copies: 35
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc118'),
+    Bookname: 'Data Structures',
+    Authors: [ 'Anita Verma' ],
+    Publisher: 'Tech Publications',
+    Edition: 4,
+    Year: 2026,
+    book_rating: 4.9,
+    no_of_copies: 55
+  }
+]
+librarydb> db.Book.find().sort({book_rating:-1}).limit(1)
+[
+  {
+    _id: ObjectId('6a03593b04544ac346abc118'),
+    Bookname: 'Data Structures',
+    Authors: [ 'Anita Verma' ],
+    Publisher: 'Tech Publications',
+    Edition: 4,
+    Year: 2026,
+    book_rating: 4.9,
+    no_of_copies: 55
+  }
+]
+librarydb> db.Book.find({},
+| {_id:0,Bookname:1,Publisher:1})
+|
+[
+  {
+    Bookname: 'Database Management System',
+    Publisher: 'Tech Publications'
+  },
+  { Bookname: 'Fundamental C', Publisher: 'ABC Publishers' },
+  { Bookname: 'Advanced Database', Publisher: 'Pearson' },
+  { Bookname: 'Data Structures', Publisher: 'Tech Publications' }
+]
+librarydb> db.Book.aggregate([
+| { $group:{
+| _id:"$Publisher",
+| total_books:{ $sum:1 }
+| }
+| }
+| ])
+[
+  { _id: 'Tech Publications', total_books: 2 },
+  { _id: 'ABC Publishers', total_books: 1 },
+  { _id: 'Pearson', total_books: 1 }
+]
+librarydb> db.Book.find().sort({Year:1})
+[
+  {
+    _id: ObjectId('6a03593b04544ac346abc114'),
+    Bookname: 'Database Management System',
+    Authors: [ 'Balkrishna', 'Ravi Shah' ],
+    Publisher: 'Tech Publications',
+    Edition: 3,
+    Year: 2018,
+    book_rating: 4.8,
+    no_of_copies: 50
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc116'),
+    Bookname: 'Advanced Database',
+    Authors: [ 'Kiran Patel' ],
+    Publisher: 'Pearson',
+    Edition: 1,
+    Year: 2018,
+    book_rating: 4.7,
+    no_of_copies: 35
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc115'),
+    Bookname: 'Fundamental C',
+    Authors: [ 'Balkrishna' ],
+    Publisher: 'ABC Publishers',
+    Edition: 2,
+    Year: 2020,
+    book_rating: 4.2,
+    no_of_copies: 40
+  },
+  {
+    _id: ObjectId('6a03593b04544ac346abc118'),
+    Bookname: 'Data Structures',
+    Authors: [ 'Anita Verma' ],
+    Publisher: 'Tech Publications',
+    Edition: 4,
+    Year: 2026,
+    book_rating: 4.9,
+    no_of_copies: 55
+  }
+]
+librarydb>

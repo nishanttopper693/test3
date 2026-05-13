@@ -1,0 +1,218 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use one;
+Database changed
+mysql> create table customer(
+    -> cust_id int primary key,
+    -> name varchar(50),
+    -> total_purchase int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table category)
+    -> create table category)^C
+mysql> create table category(
+    -> cust_id int,
+    -> name varchar(50),
+    -> class varchar(20));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into customer values
+    -> (101,'Amit',15000),
+    -> (102,'Priya',7000),
+    -> (103,'Rahul',3000),
+    -> (104,'Neha',22000),
+    -> (105,'Rohit',5500));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 6
+mysql> insert into customer values
+    -> (101,'Amit',15000),
+    -> (102,'Priya',7000),
+    -> (103,'Rahul',3000),
+    -> (104,'Neha',22000),
+    -> (105,'Rohit',5500);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> delimiter #
+mysql> create procedure proc_Grade()
+    -> begin
+    -> declare cust_id int;
+    -> ^C
+mysql> create procedure proc_Grade()
+    -> begin
+    -> declare cid int;
+    -> declare cname varchar(50);
+    -> declare purchase int;
+    -> declare category_class varchar(20);
+    -> declare done int default 0;
+    -> declare cur cursor for select cust_id,name,total_purchase from customer;
+    -> declare continue handler for not found begin set done=1;
+    -> end;
+    -> open cur;
+    -> read_loop:loop
+    -> fetch cur into cid,cname,purchase;
+    -> if done=1 then
+    -> leave read_loop;
+    -> end if;
+    -> if purchse>=10000 and purchase<=20000 then
+    -> set category_class='PLATINUM';
+    -> elseif purchase between 5000 and 9999 then
+    -> set category_class='GOLD';
+    -> elseif purchase between 2000 and 4999 then
+    -> set category_class='SILVER';
+    -> else
+    -> set category_class='NO CATEGORY';
+    -> end if;
+    -> insert into category values(cid,cname,category_class);
+    -> end loop read_loop;
+    -> close cur;
+    -> end #
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> delimiter ;
+mysql> select * from category;
+Empty set (0.00 sec)
+
+mysql> call proc_Grade();
+ERROR 1054 (42S22): Unknown column 'purchse' in 'field list'
+mysql> delimiter #
+mysql>
+mysql> create procedure proc_grade()
+    -> begin
+    ->
+    ->     declare cid int;
+    ->     declare cname varchar(50);
+    ->     declare purchase int;
+    ->     declare category_class varchar(20);
+    ->     declare done int default 0;
+    ->
+    ->     declare cur cursor for
+    ->         select cust_id, name, total_purchase
+    ->         from customer;
+    ->
+    ->     declare continue handler for not found
+    ->     begin
+    ->         set done = 1;
+    ->     end;
+    ->
+    ->     open cur;
+    ->
+    ->     read_loop: loop
+    ->
+    ->         fetch cur into cid, cname, purchase;
+    ->
+    ->         if done = 1 then
+    ->             leave read_loop;
+    ->         end if;
+    ->
+    ->         if purchase >= 10000 and purchase <= 20000 then
+    ->             set category_class = 'PLATINUM';
+    ->
+    ->         elseif purchase between 5000 and 9999 then
+    ->             set category_class = 'GOLD';
+    ->
+    ->         elseif purchase between 2000 and 4999 then
+    ->             set category_class = 'SILVER';
+    ->
+    ->         else
+    ->             set category_class = 'NO CATEGORY';
+    ->         end if;
+    ->
+    ->         insert into category
+    ->         values(cid, cname, category_class);
+    ->
+    ->     end loop read_loop;
+    ->
+    ->     close cur;
+    ->
+    -> end #
+ERROR 1304 (42000): PROCEDURE proc_grade already exists
+mysql>
+mysql> delimiter ;
+mysql> drop procedure proc_grade;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> delimiter #
+mysql>
+mysql> create procedure proc_grade()
+    -> begin
+    ->
+    ->     declare cid int;
+    ->     declare cname varchar(50);
+    ->     declare purchase int;
+    ->     declare category_class varchar(20);
+    ->     declare done int default 0;
+    ->
+    ->     declare cur cursor for
+    ->         select cust_id, name, total_purchase
+    ->         from customer;
+    ->
+    ->     declare continue handler for not found
+    ->     begin
+    ->         set done = 1;
+    ->     end;
+    ->
+    ->     open cur;
+    ->
+    ->     read_loop: loop
+    ->
+    ->         fetch cur into cid, cname, purchase;
+    ->
+    ->         if done = 1 then
+    ->             leave read_loop;
+    ->         end if;
+    ->
+    ->         if purchase >= 10000 and purchase <= 20000 then
+    ->             set category_class = 'PLATINUM';
+    ->
+    ->         elseif purchase between 5000 and 9999 then
+    ->             set category_class = 'GOLD';
+    ->
+    ->         elseif purchase between 2000 and 4999 then
+    ->             set category_class = 'SILVER';
+    ->
+    ->         else
+    ->             set category_class = 'NO CATEGORY';
+    ->         end if;
+    ->
+    ->         insert into category
+    ->         values(cid, cname, category_class);
+    ->
+    ->     end loop read_loop;
+    ->
+    ->     close cur;
+    ->
+    -> end #
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> select * from category;
+Empty set (0.00 sec)
+
+mysql> call proc_grade();
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select * from category;
++---------+-------+-------------+
+| cust_id | name  | class       |
++---------+-------+-------------+
+|     101 | Amit  | PLATINUM    |
+|     102 | Priya | GOLD        |
+|     103 | Rahul | SILVER      |
+|     104 | Neha  | NO CATEGORY |
+|     105 | Rohit | GOLD        |
++---------+-------+-------------+
+5 rows in set (0.01 sec)
+
+mysql>

@@ -1,0 +1,182 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database six;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use six;
+Database changed
+mysql> 5.
+    -> Department(dept_id,dept_name, building, loc)
+    -> Course(course_id, course_name, dept_name, credits,instructor_id)
+    -> Enrollment(enrollement_id, course_id, date_of_enrollement)
+    -> Instructor(instructor_id, instructor_name, dept_id, salary)
+    -> 1. Display the courses with credits greater than 3 and instructors handling them
+    -> 2. List instructors and with their department names in descending order of  their salaries
+    -> 3. Find instructors who teach more than one course
+    -> 4. Find the Instructor(s) with the salary less than average salary
+    -> 5. Create a view of instructors and their courses enrolled after ‘2020-01-01’
+    -> ^C
+mysql> create table department(
+    ->     dept_id int primary key,
+    ->     dept_name varchar(50),
+    ->     building varchar(50),
+    ->     loc varchar(50)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table instructor(
+    ->     instructor_id int primary key,
+    ->     instructor_name varchar(50),
+    ->     dept_id int,
+    ->     salary int,
+    ->     foreign key(dept_id) references department(dept_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> create table course(
+    ->     course_id int primary key,
+    ->     course_name varchar(50),
+    ->     dept_name varchar(50),
+    ->     credits int,
+    ->     instructor_id int,
+    ->     foreign key(instructor_id) references instructor(instructor_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> create table enrollment(
+    ->     enrollment_id int primary key,
+    ->     course_id int,
+    ->     date_of_enrollment date,
+    ->     foreign key(course_id) references course(course_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into department values
+    -> (1,'Computer','A Block','Pune'),
+    -> (2,'IT','B Block','Mumbai'),
+    -> (3,'CE','C Block','Nashik'),
+    -> (4,'Mechanical','D Block','Pune');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> insert into instructor values
+    -> (101,'Dr. Sharma',1,50000),
+    -> (102,'Dr. Patil',2,40000),
+    -> (103,'Dr. Joshi',3,30000),
+    -> (104,'Dr. Rao',1,55000),
+    -> (105,'Dr. Kulkarni',2,60000);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> insert into course values
+    -> (201,'DBMS','Computer',4,101),
+    -> (202,'CN','IT',3,102),
+    -> (203,'OS','Computer',5,101),
+    -> (204,'Surveying','CE',2,103),
+    -> (205,'AI','IT',4,105);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> insert into enrollment values
+    -> (1,201,'2021-01-10'),
+    -> (2,202,'2019-05-15'),
+    -> (3,203,'2022-03-20'),
+    -> (4,204,'2018-07-12'),
+    -> (5,205,'2021-11-25');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select c.course_name, c.credits, i.instructor_name
+    -> from course c
+    -> join instructor i
+    -> on c.instructor_id = i.instructor_id
+    -> where c.credits > 3;
++-------------+---------+-----------------+
+| course_name | credits | instructor_name |
++-------------+---------+-----------------+
+| DBMS        |       4 | Dr. Sharma      |
+| OS          |       5 | Dr. Sharma      |
+| AI          |       4 | Dr. Kulkarni    |
++-------------+---------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> select i.instructor_name, d.dept_name, i.salary
+    -> from instructor i
+    -> join department d
+    -> on i.dept_id = d.dept_id
+    -> order by i.salary desc;
++-----------------+-----------+--------+
+| instructor_name | dept_name | salary |
++-----------------+-----------+--------+
+| Dr. Kulkarni    | IT        |  60000 |
+| Dr. Rao         | Computer  |  55000 |
+| Dr. Sharma      | Computer  |  50000 |
+| Dr. Patil       | IT        |  40000 |
+| Dr. Joshi       | CE        |  30000 |
++-----------------+-----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select i.instructor_name
+    -> from instructor i
+    -> join course c
+    -> on i.instructor_id = c.instructor_id
+    -> group by i.instructor_id, i.instructor_name
+    -> having count(c.course_id) > 1;
++-----------------+
+| instructor_name |
++-----------------+
+| Dr. Sharma      |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> select *
+    -> from instructor
+    -> where salary < (select avg(salary) from instructor);
++---------------+-----------------+---------+--------+
+| instructor_id | instructor_name | dept_id | salary |
++---------------+-----------------+---------+--------+
+|           102 | Dr. Patil       |       2 |  40000 |
+|           103 | Dr. Joshi       |       3 |  30000 |
++---------------+-----------------+---------+--------+
+2 rows in set (0.00 sec)
+
+mysql> create view instructor_course_view as
+    -> select i.instructor_name, c.course_name, e.date_of_enrollment
+    -> from instructor i
+    -> join course c
+    -> on i.instructor_id = c.instructor_id
+    -> join enrollment e
+    -> on c.course_id = e.course_id
+    -> where e.date_of_enrollment > '2020-01-01';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select * from instructor_course_view;
++-----------------+-------------+--------------------+
+| instructor_name | course_name | date_of_enrollment |
++-----------------+-------------+--------------------+
+| Dr. Sharma      | DBMS        | 2021-01-10         |
+| Dr. Sharma      | OS          | 2022-03-20         |
+| Dr. Kulkarni    | AI          | 2021-11-25         |
++-----------------+-------------+--------------------+
+3 rows in set (0.00 sec)
+
+mysql> update instructor i
+    -> join department d
+    -> on i.dept_id = d.dept_id
+    -> set i.salary = i.salary - (i.salary * 0.10)
+    -> where d.dept_name = 'CE';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>

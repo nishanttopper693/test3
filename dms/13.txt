@@ -1,0 +1,433 @@
+Please enter a MongoDB connection string (Default: mongodb://localhost/): mongodb://localhost:27017
+mongodb://localhost:27017
+Current Mongosh Log ID: 6a03ed11bb12c36d3eabc113
+Connecting to:          mongodb://localhost:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          7.0.31
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-13T08:18:19.863+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use unidb;
+switched to db unidb
+unidb> db.courses.insertMany([
+|
+| {
+|     course_id: 101,
+|
+|     title: "Database Management Systems",
+|
+|     department: "Computer Engineering",
+|
+|     credit_hours: 4,
+|
+|     instructor: "Dr. Raman",
+|
+|     faculty: {
+|
+|         experience: 18,
+|
+|         designation: "Professor",
+|
+|         department: "Computer Engineering"
+|     },
+|
+|     enrollments: [
+|
+|         {
+|             student_name: "Aman Patil",
+|             score: 88,
+|             status: "Pass"
+|         },
+|
+|         {
+|             student_name: "Sneha Sharma",
+|             score: 92,
+|             status: "Pass"
+|         },
+|
+|         {
+|             student_name: "Rahul Verma",
+|             score: 45,
+|             status: "Fail"
+|         }
+|
+|     ]
+| },
+|
+| {
+|     course_id: 102,
+|
+|     title: "Artificial Intelligence",
+|
+|     department: "Information Technology",
+|
+|     credit_hours: 3,
+|
+|     instructor: "Dr. Anita",
+|
+|     faculty: {
+|
+|         experience: 12,
+|
+|         designation: "Associate Professor",
+|
+|         department: "Information Technology"
+|     },
+|
+|     enrollments: [
+|
+|         {
+|             student_name: "Akash Kumar",
+|             score: 95,
+|             status: "Pass"
+|         },
+|
+|         {
+|             student_name: "Neha Joshi",
+|             score: 85,
+|             status: "Pass"
+|         },
+|
+|         {
+|             student_name: "Riya Singh",
+|             score: 78,
+|             status: "Pass"
+|         }
+|
+|     ]
+| },
+|
+| {
+|     course_id: 103,
+|
+|     title: "Operating Systems",
+|
+|     department: "Computer Engineering",
+|
+|     credit_hours: 4,
+|
+|     instructor: "Dr. Raman",
+|
+|     faculty: {
+|
+|         experience: 18,
+|
+|         designation: "Professor",
+|
+|         department: "Computer Engineering"
+|     },
+|
+|     enrollments: [
+|
+|         {
+|             student_name: "Pooja Patil",
+|             score: 81,
+|             status: "Pass"
+|         },
+|
+|         {
+|             student_name: "Karan Shah",
+|             score: 65,
+|             status: "Pass"
+|         },
+|
+|         {
+|             student_name: "Anjali Desai",
+|             score: 30,
+|             status: "Fail"
+|         }
+|
+|     ]
+| }
+|
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a03ee18bb12c36d3eabc114'),
+    '1': ObjectId('6a03ee18bb12c36d3eabc115'),
+    '2': ObjectId('6a03ee18bb12c36d3eabc116')
+  }
+}
+unidb> db.courses.find().pretty()
+[
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc114'),
+    course_id: 101,
+    title: 'Database Management Systems',
+    department: 'Computer Engineering',
+    credit_hours: 4,
+    instructor: 'Dr. Raman',
+    faculty: {
+      experience: 18,
+      designation: 'Professor',
+      department: 'Computer Engineering'
+    },
+    enrollments: [
+      { student_name: 'Aman Patil', score: 88, status: 'Pass' },
+      { student_name: 'Sneha Sharma', score: 92, status: 'Pass' },
+      { student_name: 'Rahul Verma', score: 45, status: 'Fail' }
+    ]
+  },
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc115'),
+    course_id: 102,
+    title: 'Artificial Intelligence',
+    department: 'Information Technology',
+    credit_hours: 3,
+    instructor: 'Dr. Anita',
+    faculty: {
+      experience: 12,
+      designation: 'Associate Professor',
+      department: 'Information Technology'
+    },
+    enrollments: [
+      { student_name: 'Akash Kumar', score: 95, status: 'Pass' },
+      { student_name: 'Neha Joshi', score: 85, status: 'Pass' },
+      { student_name: 'Riya Singh', score: 78, status: 'Pass' }
+    ]
+  },
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc116'),
+    course_id: 103,
+    title: 'Operating Systems',
+    department: 'Computer Engineering',
+    credit_hours: 4,
+    instructor: 'Dr. Raman',
+    faculty: {
+      experience: 18,
+      designation: 'Professor',
+      department: 'Computer Engineering'
+    },
+    enrollments: [
+      { student_name: 'Pooja Patil', score: 81, status: 'Pass' },
+      { student_name: 'Karan Shah', score: 65, status: 'Pass' },
+      { student_name: 'Anjali Desai', score: 30, status: 'Fail' }
+    ]
+  }
+]
+unidb> db.courses.aggregate([
+| { $group: { _id:"$instructor", total_courses:{ $sum:1 } } } ])
+[
+  { _id: 'Dr. Raman', total_courses: 2 },
+  { _id: 'Dr. Anita', total_courses: 1 }
+]
+unidb> db.courses.aggregate([
+| { $unwind:"$enrollments" },
+| { $group:{ _id:"$title", average_marks:{ $avg: "$enrollments.score" } } } ])
+[
+  { _id: 'Database Management Systems', average_marks: 75 },
+  { _id: 'Artificial Intelligence', average_marks: 86 },
+  { _id: 'Operating Systems', average_marks: 58.666666666666664 }
+]
+unidb> db.courses.aggregate([
+| { $project: { instructor:1, department: "$faculty.department", experience: "$faculty.experience" } },
+| { $sort:{ department:1, experience: -1} } ])
+[
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc114'),
+    instructor: 'Dr. Raman',
+    department: 'Computer Engineering',
+    experience: 18
+  },
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc116'),
+    instructor: 'Dr. Raman',
+    department: 'Computer Engineering',
+    experience: 18
+  },
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc115'),
+    instructor: 'Dr. Anita',
+    department: 'Information Technology',
+    experience: 12
+  }
+]
+unidb> db.courses.aggregate([
+| { $unwind: "$enrollments" },
+| { $sort: { "$enrollments.score":-1 } },
+| {$limit: 1} ])
+MongoServerError[Location16410]: FieldPath field names may not start with '$'. Consider using $getField or $setField.
+unidb> db.courses.aggregate([
+|
+| {
+|     $unwind: "$enrollments"
+| },
+|
+| {
+|     $sort: {
+|
+|         "enrollments.score": -1
+|     }
+| },
+|
+| {
+|     $limit: 1
+| },
+|
+| {
+|     $project: {
+|
+|         _id: 0,
+|
+|         student_name: "$enrollments.student_name",
+|
+|         score: "$enrollments.score",
+|
+|         course: "$title"
+|     }
+| }
+|
+| ])
+[
+  {
+    student_name: 'Akash Kumar',
+    score: 95,
+    course: 'Artificial Intelligence'
+  }
+]
+unidb> db.courses.aggregate([
+unidb> db.courses.aggregate([
+| { $unwind: "$enrollments" },
+| { $group: { _id:"$title", total_students:{ $sum:1 }, passed_students:{ $sum:{ $cond:[ { $eq:[ "$enrollments.status", "Pass" ] }, 1, 0 ] } } } },
+| { $project:{ total_students:1, passed_students:1, pass_percentage:{ $multiply:[ { $divide:[ "$passed_students", "$total_students" ] },
+| 100 ] } } } } ])
+Uncaught:
+SyntaxError: Unexpected token, expected "," (5:12)
+
+  3 | { $group: { _id:"$title", total_students:{ $sum:1 }, passed_students:{ $sum:{ $cond:[ { $eq:[ "$enrollments.status", "Pass" ] }, 1, 0 ] } } } },
+  4 | { $project:{ total_students:1, passed_students:1, pass_percentage:{ $multiply:[ { $divide:[ "$passed_students", "$total_students" ] },
+> 5 | 100 ] } } } } ])
+    |             ^
+  6 |
+
+unidb> db.courses.aggregate([
+|
+| {
+|     $unwind: "$enrollments"
+| },
+|
+| {
+|     $group: {
+|
+|         _id: "$title",
+|
+|         total_students: {
+|             $sum: 1
+|         },
+|
+|         passed_students: {
+|
+|             $sum: {
+|
+|                 $cond: [
+|
+|                     {
+|                         $eq: [
+|                             "$enrollments.status",
+|                             "Pass"
+|                         ]
+|                     },
+|
+|                     1,
+|
+|                     0
+|                 ]
+|             }
+|         }
+|     }
+| },
+|
+| {
+|     $project: {
+|
+|         total_students: 1,
+|
+|         passed_students: 1,
+|
+|         pass_percentage: {
+|
+|             $multiply: [
+|
+|                 {
+|                     $divide: [
+|                         "$passed_students",
+|                         "$total_students"
+|                     ]
+|                 },
+|
+|                 100
+|             ]
+|         }
+|     }
+| }
+|
+| ])
+[
+  {
+    _id: 'Artificial Intelligence',
+    total_students: 3,
+    passed_students: 3,
+    pass_percentage: 100
+  },
+  {
+    _id: 'Database Management Systems',
+    total_students: 3,
+    passed_students: 2,
+    pass_percentage: 66.66666666666666
+  },
+  {
+    _id: 'Operating Systems',
+    total_students: 3,
+    passed_students: 2,
+    pass_percentage: 66.66666666666666
+  }
+]
+unidb> db.courses.aggregate([
+|
+| {
+|     $unwind: "$enrollments"
+| },
+|
+| {
+|     $group: {
+|
+|         _id: "$title",
+|
+|         highest_score: {
+|             $max: "$enrollments.score"
+|         }
+|     }
+| }
+|
+| ])
+[
+  { _id: 'Database Management Systems', highest_score: 92 },
+  { _id: 'Operating Systems', highest_score: 81 },
+  { _id: 'Artificial Intelligence', highest_score: 95 }
+]
+unidb> db.courses.aggregate([
+| { $project: { title:1, total_students:{ $size:"$enrollments" } } } ])
+[
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc114'),
+    title: 'Database Management Systems',
+    total_students: 3
+  },
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc115'),
+    title: 'Artificial Intelligence',
+    total_students: 3
+  },
+  {
+    _id: ObjectId('6a03ee18bb12c36d3eabc116'),
+    title: 'Operating Systems',
+    total_students: 3
+  }
+]
+unidb>

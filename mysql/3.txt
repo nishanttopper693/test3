@@ -1,0 +1,152 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database three;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use three;
+Database changed
+mysql> create table department(
+    ->     dept_id int primary key,
+    ->     dept_name varchar(50),
+    ->     building varchar(50),
+    ->     loc varchar(50)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table student(
+    ->     stud_id int primary key,
+    ->     stud_name varchar(50),
+    ->     email varchar(50),
+    ->     phone varchar(15),
+    ->     dob date,
+    ->     dept_id int,
+    ->     foreign key(dept_id) references department(dept_id)
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> create table instructor(
+    ->     instructor_id int primary key,
+    ->     instructor_name varchar(50),
+    ->     dept_id int,
+    ->     salary int,
+    ->     foreign key(dept_id) references department(dept_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into department values
+    -> (1,'Computer','A Block','Pune'),
+    -> (2,'IT','B Block','Mumbai'),
+    -> (3,'Civil','C Block','Pune'),
+    -> (4,'Mechanical','D Block','Nashik');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> insert into student values
+    -> (101,'Rahul','rahul@gmail.com','9876543210','2003-05-10',1),
+    -> (102,'Priya','priya@gmail.com','9876543211','2002-08-12',2),
+    -> (103,'Amit','amit@gmail.com','9876543212','2001-09-15',1),
+    -> (104,'Neha','neha@gmail.com','9876543213','2003-01-20',3),
+    -> (105,'Rohit','rohit@gmail.com','9876543214','2002-11-18',2);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> insert into instructor values
+    -> (201,'Dr. Sharma',1,50000),
+    -> (202,'Dr. Patil',2,45000),
+    -> (203,'Dr. Joshi',3,55000),
+    -> (204,'Dr. Kulkarni',1,55000),
+    -> (205,'Dr. Rao',2,40000);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select s.stud_name, d.dept_name
+    -> from student s
+    -> join department d
+    -> on s.dept_id = d.dept_id;
++-----------+-----------+
+| stud_name | dept_name |
++-----------+-----------+
+| Rahul     | Computer  |
+| Amit      | Computer  |
+| Priya     | IT        |
+| Rohit     | IT        |
+| Neha      | Civil     |
++-----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select d.dept_name, count(s.stud_id) as total_students
+    -> from department d
+    -> left join student s
+    -> on d.dept_id = s.dept_id
+    -> group by d.dept_name;
++------------+----------------+
+| dept_name  | total_students |
++------------+----------------+
+| Computer   |              2 |
+| IT         |              2 |
+| Civil      |              1 |
+| Mechanical |              0 |
++------------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> select d.dept_name
+    -> from department d
+    -> left join student s
+    -> on d.dept_id = s.dept_id
+    -> where s.stud_id is null;
++------------+
+| dept_name  |
++------------+
+| Mechanical |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select *
+    -> from instructor
+    -> where salary = (select max(salary) from instructor);
++---------------+-----------------+---------+--------+
+| instructor_id | instructor_name | dept_id | salary |
++---------------+-----------------+---------+--------+
+|           203 | Dr. Joshi       |       3 |  55000 |
+|           204 | Dr. Kulkarni    |       1 |  55000 |
++---------------+-----------------+---------+--------+
+2 rows in set (0.00 sec)
+
+mysql> create view pune_department_view as
+    -> select s.email, s.phone
+    -> from student s
+    -> join department d
+    -> on s.dept_id = d.dept_id
+    -> where d.loc = 'Pune';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select * from pune_department_view;
++-----------------+------------+
+| email           | phone      |
++-----------------+------------+
+| rahul@gmail.com | 9876543210 |
+| amit@gmail.com  | 9876543212 |
+| neha@gmail.com  | 9876543213 |
++-----------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> update instructor i
+    -> join department d
+    -> on i.dept_id = d.dept_id
+    -> set i.salary = i.salary + (i.salary * 0.20)
+    -> where d.dept_name = 'IT';
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql>

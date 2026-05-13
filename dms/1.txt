@@ -1,0 +1,716 @@
+Please enter a MongoDB connection string (Default: mongodb://localhost/): mongodb://localhost:27017
+mongodb://localhost:27017
+Current Mongosh Log ID: 6a03333e777c3ac9f4abc113
+Connecting to:          mongodb://localhost:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          7.0.31
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-12T09:54:35.618+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use pcm;
+switched to db pcm
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+| physics:88,
+| chemistry:90,
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+| physics:88,
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+| physics:88,
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+| physics:88,
+| chemistry:90,
+| maths:95
+| },
+| date_of_admission:new Date("2020-07-15"),
+| scholarship:"National merit"
+| },
+| {
+| roll_no:102,
+| name:"Priya Sharma",
+| address:{
+pcm> db.students.insertMany([
+| {
+| roll_no:101,
+| name:"Anay Patil",
+| address:{
+| city:"Pune",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+| physics:88,
+| chemistry:90,
+| maths:95
+| },
+| date_of_admission:new Date("2020-07-15"),
+| scholarship:"National merit"
+| },
+| {
+| roll_no:102,
+| name:"Priya Sharma",
+| address:{
+| city:"Mumbai",
+| state:"Maharashtra"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+| physics:78,
+| chemistry:82,
+| maths:58
+| },
+| date_of_admission:new Date("2023-08-01"),
+| scholarship:"National Merit"
+| },
+| {
+| roll_no:103,
+| name:"Akash Verma",
+| address:{
+| city:"Delhi",
+| state:"Delhi"
+| },
+| exam_date:new Date("2026-01-20"),
+| marks:{
+| physics:92,
+| chemistry:94,
+| maths:96
+| },
+| date_of_admission:new Date("2021-06-10"),
+| scholarship:"State Scholarship"
+| },
+| {
+| roll_no:104,
+| name:"Priya Kulkarni",
+| address:{
+| city:"Nagpur",
+| state:"Maharashta"
+| },
+| exam_date:new Date("2026-02-18"),
+| marks:{
+| physics:85,
+| chemistry:80,
+| maths:76
+| },
+| date_of_admission:new Date("2025-09-05"),
+| scholarship:"none"
+| },
+| {
+|     roll_no: 105,
+|     name: "Anjali Desai",
+|
+|     address: {
+|         city: "Surat",
+|         state: "Gujarat"
+|     },
+|
+|     exam_date: new Date("2026-03-10"),
+|
+|     marks: {
+|         physics: 89,
+|         chemistry: 91,
+|         maths: 93
+|     },
+|
+|     date_of_admission: new Date("2022-07-25"),
+|
+|     scholarship: "National Merit"
+| }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a0339ae777c3ac9f4abc114'),
+    '1': ObjectId('6a0339ae777c3ac9f4abc115'),
+    '2': ObjectId('6a0339ae777c3ac9f4abc116'),
+    '3': ObjectId('6a0339ae777c3ac9f4abc117'),
+    '4': ObjectId('6a0339ae777c3ac9f4abc118')
+  }
+}
+pcm> db.students.find().pretty()
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc114'),
+    roll_no: 101,
+    name: 'Anay Patil',
+    address: { city: 'Pune', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 88, chemistry: 90, maths: 95 },
+    date_of_admission: ISODate('2020-07-15T00:00:00.000Z'),
+    scholarship: 'National merit'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc115'),
+    roll_no: 102,
+    name: 'Priya Sharma',
+    address: { city: 'Mumbai', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 78, chemistry: 82, maths: 58 },
+    date_of_admission: ISODate('2023-08-01T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc116'),
+    roll_no: 103,
+    name: 'Akash Verma',
+    address: { city: 'Delhi', state: 'Delhi' },
+    exam_date: ISODate('2026-01-20T00:00:00.000Z'),
+    marks: { physics: 92, chemistry: 94, maths: 96 },
+    date_of_admission: ISODate('2021-06-10T00:00:00.000Z'),
+    scholarship: 'State Scholarship'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc117'),
+    roll_no: 104,
+    name: 'Priya Kulkarni',
+    address: { city: 'Nagpur', state: 'Maharashta' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 85, chemistry: 80, maths: 76 },
+    date_of_admission: ISODate('2025-09-05T00:00:00.000Z'),
+    scholarship: 'none'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc118'),
+    roll_no: 105,
+    name: 'Anjali Desai',
+    address: { city: 'Surat', state: 'Gujarat' },
+    exam_date: ISODate('2026-03-10T00:00:00.000Z'),
+    marks: { physics: 89, chemistry: 91, maths: 93 },
+    date_of_admission: ISODate('2022-07-25T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  }
+]
+pcm> db.students.countDocuments({
+| date_of_admission:{
+| $gte:new Date("2020-01-01"),
+| $lt:new Date("2021-01-01")
+| }
+| })
+1
+pcm> db.students.find(
+| {scholarship:"National Merit"}
+| (_id:0,name:1}
+Uncaught:
+SyntaxError: Unexpected token, expected "," (3:4)
+
+  1 | db.students.find(
+  2 | {scholarship:"National Merit"}
+> 3 | (_id:0,name:1}
+    |     ^
+  4 |
+
+pcm> )
+Uncaught:
+SyntaxError: Unexpected token (1:0)
+
+> 1 | )
+    | ^
+  2 |
+
+pcm> db.students.find( {scholarship:"National Merit"} {_id:0,name:1} )
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:49)
+
+> 1 | db.students.find( {scholarship:"National Merit"} {_id:0,name:1} )
+    |                                                  ^
+  2 |
+
+pcm> db.students.find( {scholarship:"National Merit"}, {_id:0,name:1} )
+[ { name: 'Priya Sharma' }, { name: 'Anjali Desai' } ]
+pcm> db.students.find( {address:{state:"Maharashtra"}}, {_id:0,name:1} )
+
+pcm> db.students.find({
+|     "address.state": "Maharashtra"
+| })
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc114'),
+    roll_no: 101,
+    name: 'Anay Patil',
+    address: { city: 'Pune', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 88, chemistry: 90, maths: 95 },
+    date_of_admission: ISODate('2020-07-15T00:00:00.000Z'),
+    scholarship: 'National merit'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc115'),
+    roll_no: 102,
+    name: 'Priya Sharma',
+    address: { city: 'Mumbai', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 78, chemistry: 82, maths: 58 },
+    date_of_admission: ISODate('2023-08-01T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  }
+]
+pcm> db.students.updateMany(
+| {
+| exam_date:new Date("2026-02-18")
+| },
+| {
+| $inc:{
+| "marks.physics":6
+| }
+| }
+| }
+pcm> )
+Uncaught:or: Unexpected token, expected "," (10:0)
+SyntaxError: Unexpected token (1:0)
+   8 | }
+> 1 | )}
+    | ^}
+  2 || ^
+  11 |
+pcm> db.students.updateMany(
+|
+| {
+|     exam_date: new Date("2026-02-18")
+| },
+|
+| {
+|     $inc: {
+|         "marks.physics": 6
+|     }
+| }
+|
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+pcm> db.students.deleteMany({
+| "marks.maths":{$lt:60}
+| })
+{ acknowledged: true, deletedCount: 1 }
+pcm> db.students.aggregate([
+| {
+| $project:{
+| name:1,
+| average_marks:{
+| $avg:[
+| "$marks.physics",
+| "$marks.chemistry",
+| "$marks.maths"
+| ]
+| }
+| }
+| },
+| {
+| $match:{
+| average_marks:{$gt:85}
+| }
+| }
+| ])
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc114'),
+    name: 'Anay Patil',
+    average_marks: 93
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc116'),
+    name: 'Akash Verma',
+    average_marks: 94
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc118'),
+    name: 'Anjali Desai',
+    average_marks: 91
+  }
+]
+pcm> db.students.aggregate([
+| {
+| $projects:{
+| name:1,
+| total_marks:{
+| $sum:[
+| "$marks.physics",
+| "$marks.chemistry",
+| "$marks.maths"
+| ]
+| }
+| }
+| },
+| {
+| $sort:{
+| total_marks:-1
+| }
+| },
+| {
+| $limit:1
+| }
+| ])
+MongoServerError[Location40324]: Unrecognized pipeline stage name: '$projects'
+pcm> db.students.aggregate([
+|
+| {
+|     $project: {
+|
+|         name: 1,
+|
+|         total_marks: {
+|             $sum: [
+|                 "$marks.physics",
+|                 "$marks.chemistry",
+|                 "$marks.maths"
+|             ]
+|         }
+|     }
+| },
+|
+| {
+|     $sort: {
+|         total_marks: -1
+|     }
+| },
+|
+| {
+|     $limit: 1
+| }
+|
+| ])
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc116'),
+    name: 'Akash Verma',
+    total_marks: 282
+  }
+]
+pcm> db.students.aggregate([
+| {
+| $group:{
+| _id:"$address.city",
+| total_students:{$sum:1}
+| }
+| }
+| ])
+[
+  { _id: 'Surat', total_students: 1 },
+  { _id: 'Pune', total_students: 1 },
+  { _id: 'Delhi', total_students: 1 },
+  { _id: 'Nagpur', total_students: 1 }
+]
+pcm> db.students.aggregate([
+| {
+| $group:{
+| _id:null,
+| highest_physics:{
+| $max:"$marks.physics"
+| },
+| highest_chemistry:{
+| $max:"$marks.chemistry"
+| },
+| highest_maths:{
+| $max:"$marks.maths"
+| }
+| }
+| }
+| ])
+[
+  {
+    _id: null,
+    highest_physics: 94,
+    highest_chemistry: 94,
+    highest_maths: 96
+  }
+]
+pcm> db.students.aggregate([
+|
+| {
+|     $group: {
+|
+|         _id: null,
+|
+|         lowest_maths: {
+|             $min: "$marks.maths"
+|         }
+|     }
+| }
+|
+| ])
+[ { _id: null, lowest_maths: 76 } ]
+pcm> db.students.find({
+| date_of_admission:{$gt:new Date("2022-12-31")
+| }
+| })
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc117'),
+    roll_no: 104,
+    name: 'Priya Kulkarni',
+    address: { city: 'Nagpur', state: 'Maharashta' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 91, chemistry: 80, maths: 76 },
+    date_of_admission: ISODate('2025-09-05T00:00:00.000Z'),
+    scholarship: 'none'
+  }
+]
+pcm> db.students.find({
+| "marks.physics":{
+| $gte:80,$lte:90}
+| })
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc118'),
+    roll_no: 105,
+    name: 'Anjali Desai',
+    address: { city: 'Surat', state: 'Gujarat' },
+    exam_date: ISODate('2026-03-10T00:00:00.000Z'),
+    marks: { physics: 89, chemistry: 91, maths: 93 },
+    date_of_admission: ISODate('2022-07-25T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  }
+]
+pcm> db.students.find({
+| name:/^A/
+| })
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc114'),
+    roll_no: 101,
+    name: 'Anay Patil',
+    address: { city: 'Pune', state: 'Maharashtra' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 94, chemistry: 90, maths: 95 },
+    date_of_admission: ISODate('2020-07-15T00:00:00.000Z'),
+    scholarship: 'National merit'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc116'),
+    roll_no: 103,
+    name: 'Akash Verma',
+    address: { city: 'Delhi', state: 'Delhi' },
+    exam_date: ISODate('2026-01-20T00:00:00.000Z'),
+    marks: { physics: 92, chemistry: 94, maths: 96 },
+    date_of_admission: ISODate('2021-06-10T00:00:00.000Z'),
+    scholarship: 'State Scholarship'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc118'),
+    roll_no: 105,
+    name: 'Anjali Desai',
+    address: { city: 'Surat', state: 'Gujarat' },
+    exam_date: ISODate('2026-03-10T00:00:00.000Z'),
+    marks: { physics: 89, chemistry: 91, maths: 93 },
+    date_of_admission: ISODate('2022-07-25T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  }
+]
+pcm> db.students.find({
+| "address.city":{
+| $nin:["Pune","Mumbai"]
+| }
+| })
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc116'),
+    roll_no: 103,
+    name: 'Akash Verma',
+    address: { city: 'Delhi', state: 'Delhi' },
+    exam_date: ISODate('2026-01-20T00:00:00.000Z'),
+    marks: { physics: 92, chemistry: 94, maths: 96 },
+    date_of_admission: ISODate('2021-06-10T00:00:00.000Z'),
+    scholarship: 'State Scholarship'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc117'),
+    roll_no: 104,
+    name: 'Priya Kulkarni',
+    address: { city: 'Nagpur', state: 'Maharashta' },
+    exam_date: ISODate('2026-02-18T00:00:00.000Z'),
+    marks: { physics: 91, chemistry: 80, maths: 76 },
+    date_of_admission: ISODate('2025-09-05T00:00:00.000Z'),
+    scholarship: 'none'
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc118'),
+    roll_no: 105,
+    name: 'Anjali Desai',
+    address: { city: 'Surat', state: 'Gujarat' },
+    exam_date: ISODate('2026-03-10T00:00:00.000Z'),
+    marks: { physics: 89, chemistry: 91, maths: 93 },
+    date_of_admission: ISODate('2022-07-25T00:00:00.000Z'),
+    scholarship: 'National Merit'
+  }
+]
+pcm> db.students.updateOne(
+| {
+| roll_no:101
+| },
+| {
+| $set:{
+| "marks.biology":87
+| }
+| }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+pcm> db.students.deleteMany({
+| date_of_admission:{$gt:new Date("2025-08-01")
+| }
+| })
+{ acknowledged: true, deletedCount: 1 }
+pcm> db.students.find(
+| {},
+| {
+| _id:0,
+| name:1,
+| roll_no:1
+| }}
+Uncaught:
+SyntaxError: Unexpected token, expected "," (7:1)
+
+  5 | name:1,
+  6 | roll_no:1
+> 7 | }}
+    |  ^
+  8 |
+
+pcm> db.students.find( {}, { _id:0, name:1, roll_no:1 })
+[
+  { roll_no: 101, name: 'Anay Patil' },
+  { roll_no: 103, name: 'Akash Verma' },
+  { roll_no: 105, name: 'Anjali Desai' }
+]
+pcm> db.students.aggregate([
+| {
+| $project:{
+| name:1,
+| total_marks:{
+| $sum:[
+| "$marks.physics",
+| "$marks.chemistry",
+| "$marks.maths"]
+| }
+| }
+| },
+| {$sort:{
+| total_marks:-1
+| }
+| }
+| ])
+[
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc116'),
+    name: 'Akash Verma',
+    total_marks: 282
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc114'),
+    name: 'Anay Patil',
+    total_marks: 279
+  },
+  {
+    _id: ObjectId('6a0339ae777c3ac9f4abc118'),
+    name: 'Anjali Desai',
+    total_marks: 273
+  }
+]
+pcm>

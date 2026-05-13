@@ -1,0 +1,206 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 17
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database nine;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use nine;
+Database changed
+mysql> create table employee(
+    ->     emp_id int primary key,
+    ->     first_name varchar(50),
+    ->     last_name varchar(50),
+    ->     email varchar(50),
+    ->     phone_no varchar(15),
+    ->     hire_date date,
+    ->     job_profile varchar(50),
+    ->     salary int,
+    ->     hra int
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table emp_log(
+    ->     emp_id int,
+    ->     salary int,
+    ->     date_of_joining date,
+    ->     date_leaving date,
+    ->     job_status varchar(20)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into employee values
+    -> (101,'Rahul','Sharma','rahul@gmail.com','9876543210','2020-01-10','Manager',50000,10000),
+    -> (102,'Priya','Patil','priya@gmail.com','9876543211','2021-03-15','Developer',40000,8000),
+    -> (103,'Amit','Joshi','amit@gmail.com','9876543212','2019-07-20','Analyst',35000,7000);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> delimiter #
+mysql>
+mysql> create trigger before_employee_insert
+    -> before insert
+    -> on employee
+    -> for each row
+    -> begin
+    ->
+    ->     set new.hra = new.salary * 0.20;
+    ->
+    -> end #
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> delimiter #
+mysql>
+mysql> create trigger after_employee_insert
+    -> after insert
+    -> on employee
+    -> for each row
+    -> begin
+    ->
+    ->     insert into emp_log
+    ->     values(
+    ->         new.emp_id,
+    ->         new.salary,
+    ->         new.hire_date,
+    ->         null,
+    ->         'WORKING'
+    ->     );
+    ->
+    -> end #
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> delimiter #
+mysql>
+mysql> create trigger before_employee_delete
+    -> before delete
+    -> on employee
+    -> for each row
+    -> begin
+    ->
+    ->     insert into emp_log
+    ->     values(
+    ->         old.emp_id,
+    ->         old.salary,
+    ->         old.hire_date,
+    ->         curdate(),
+    ->         'LEFT'
+    ->     );
+    ->
+    -> end #
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> insert into employee values
+    -> (104,'Neha','Kulkarni','neha@gmail.com','9876543213','2022-05-10','Tester',30000,0);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> delete from employee
+    -> where emp_id = 102;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from emp_log;
++--------+--------+-----------------+--------------+------------+
+| emp_id | salary | date_of_joining | date_leaving | job_status |
++--------+--------+-----------------+--------------+------------+
+|    104 |  30000 | 2022-05-10      | NULL         | WORKING    |
+|    102 |  40000 | 2021-03-15      | 2026-05-13   | LEFT       |
++--------+--------+-----------------+--------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> create table company_info(
+    ->     emp_count int,
+    ->     total_salary_expenses int
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into company_info values
+    -> (3,125000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> create table emp_log_update(
+    ->     emp_id int,
+    ->     old_salary int,
+    ->     new_salary int,
+    ->     edit_time datetime,
+    ->     job_status varchar(20)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> delimiter #
+mysql>
+mysql> create trigger before_employee_update
+    -> before update
+    -> on employee
+    -> for each row
+    -> begin
+    ->
+    ->     set new.hra = new.salary * 0.20;
+    ->
+    -> end #
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> delimiter #
+mysql>
+mysql> create trigger after_employee_update
+    -> after update
+    -> on employee
+    -> for each row
+    -> begin
+    ->
+    ->     update company_info
+    ->     set total_salary_expenses =
+    ->     total_salary_expenses - old.salary + new.salary;
+    ->
+    ->     insert into emp_log_update
+    ->     values(
+    ->         old.emp_id,
+    ->         old.salary,
+    ->         new.salary,
+    ->         now(),
+    ->         'UPDATED'
+    ->     );
+    ->
+    -> end #
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> delimiter ;
+mysql> update employee
+    -> set salary = 60000
+    -> where emp_id = 101;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from company_info;
++-----------+-----------------------+
+| emp_count | total_salary_expenses |
++-----------+-----------------------+
+|         3 |                135000 |
++-----------+-----------------------+
+1 row in set (0.00 sec)
+
+mysql> select * from emp_log_update;
++--------+------------+------------+---------------------+------------+
+| emp_id | old_salary | new_salary | edit_time           | job_status |
++--------+------------+------------+---------------------+------------+
+|    101 |      50000 |      60000 | 2026-05-13 13:47:36 | UPDATED    |
++--------+------------+------------+---------------------+------------+
+1 row in set (0.00 sec)
+
+mysql>

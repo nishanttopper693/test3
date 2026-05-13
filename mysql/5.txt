@@ -1,0 +1,157 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 13
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database five;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use five;
+Database changed
+mysql> create table department(
+    ->     dept_id int primary key,
+    ->     dept_name varchar(50),
+    ->     building varchar(50),
+    ->     loc varchar(50)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table instructor(
+    ->     instructor_id int primary key,
+    ->     instructor_name varchar(50),
+    ->     dept_id int,
+    ->     salary int,
+    ->     foreign key(dept_id) references department(dept_id)
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> create table course(
+    ->     course_id int primary key,
+    ->     course_name varchar(50),
+    ->     dept_name varchar(50),
+    ->     credits int,
+    ->     instructor_id int,
+    ->     foreign key(instructor_id) references instructor(instructor_id)
+    -> );
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> insert into department values
+    -> (1,'Computer','A Block','Pune'),
+    -> (2,'IT','B Block','Mumbai'),
+    -> (3,'Civil','C Block','Nashik'),
+    -> (4,'Mechanical','D Block','Pune');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> insert into instructor values
+    -> (101,'Dr. Sharma',1,50000),
+    -> (102,'Dr. Patil',2,40000),
+    -> (103,'Dr. Joshi',1,55000),
+    -> (104,'Dr. Rao',3,30000),
+    -> (105,'Dr. Kulkarni',2,60000);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> insert into course values
+    -> (201,'DBMS','Computer',4,101),
+    -> (202,'CN','IT',3,102),
+    -> (203,'OS','Computer',5,101),
+    -> (204,'Surveying','Civil',2,104),
+    -> (205,'AI','IT',4,105);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select i.*, d.dept_name
+    -> from instructor i
+    -> join department d
+    -> on i.dept_id = d.dept_id;
++---------------+-----------------+---------+--------+-----------+
+| instructor_id | instructor_name | dept_id | salary | dept_name |
++---------------+-----------------+---------+--------+-----------+
+|           101 | Dr. Sharma      |       1 |  50000 | Computer  |
+|           103 | Dr. Joshi       |       1 |  55000 | Computer  |
+|           102 | Dr. Patil       |       2 |  40000 | IT        |
+|           105 | Dr. Kulkarni    |       2 |  60000 | IT        |
+|           104 | Dr. Rao         |       3 |  30000 | Civil     |
++---------------+-----------------+---------+--------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select d.dept_name, count(i.instructor_id) as total_instructors
+    -> from department d
+    -> left join instructor i
+    -> on d.dept_id = i.dept_id
+    -> group by d.dept_name;
++------------+-------------------+
+| dept_name  | total_instructors |
++------------+-------------------+
+| Computer   |                 2 |
+| IT         |                 2 |
+| Civil      |                 1 |
+| Mechanical |                 0 |
++------------+-------------------+
+4 rows in set (0.00 sec)
+
+mysql> create view dept_without_instructors as
+    -> select d.dept_name
+    -> from department d
+    -> left join instructor i
+    -> on d.dept_id = i.dept_id
+    -> where i.instructor_id is null;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select * from dept_without_instructors;
++------------+
+| dept_name  |
++------------+
+| Mechanical |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select c.course_name, c.credits, i.*
+    -> from course c
+    -> join instructor i
+    -> on c.instructor_id = i.instructor_id
+    -> where c.credits > 3;
++-------------+---------+---------------+-----------------+---------+--------+
+| course_name | credits | instructor_id | instructor_name | dept_id | salary |
++-------------+---------+---------------+-----------------+---------+--------+
+| DBMS        |       4 |           101 | Dr. Sharma      |       1 |  50000 |
+| OS          |       5 |           101 | Dr. Sharma      |       1 |  50000 |
+| AI          |       4 |           105 | Dr. Kulkarni    |       2 |  60000 |
++-------------+---------+---------------+-----------------+---------+--------+
+3 rows in set (0.00 sec)
+
+mysql> select i.instructor_name
+    -> from instructor i
+    -> join course c
+    -> on i.instructor_id = c.instructor_id
+    -> group by i.instructor_id, i.instructor_name
+    -> having count(c.course_id) > 1;
++-----------------+
+| instructor_name |
++-----------------+
+| Dr. Sharma      |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> select *
+    -> from instructor
+    -> where salary > (select avg(salary) from instructor);
++---------------+-----------------+---------+--------+
+| instructor_id | instructor_name | dept_id | salary |
++---------------+-----------------+---------+--------+
+|           101 | Dr. Sharma      |       1 |  50000 |
+|           103 | Dr. Joshi       |       1 |  55000 |
+|           105 | Dr. Kulkarni    |       2 |  60000 |
++---------------+-----------------+---------+--------+
+3 rows in set (0.00 sec)
+
+mysql>
